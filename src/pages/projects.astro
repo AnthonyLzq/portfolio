@@ -4,6 +4,7 @@ import ProjectItem, {
 } from '../components/ProjectItem.astro'
 import Layout from '../layouts/Layout.astro'
 import acecomLogo from '../static/images/acecom-logo.svg'
+import copaMovistarLogo from '../static/images/copa-movistar.png'
 import extendImagesLogo from '../static/images/extend-images-logo.png'
 import uniLogo from '../static/images/uni-logo-transparente-granate.png'
 import { tech } from '../utils'
@@ -176,7 +177,7 @@ const projects: ProjectItemProps[] = [
   {
     title: 'PES 2013 PS3 - Copa Movistar 2013 Pack',
     description:
-      'Full restoration pack to play the Peruvian league (Copa Movistar 2013) in Master League on PES 2013 PS3.',
+      'Restoration pack to play the Peruvian league in PES 2013 PS3.',
     role: 'Preservation / packaging',
     status: 'Open source',
     highlights: [
@@ -184,6 +185,7 @@ const projects: ProjectItemProps[] = [
       'Diagnosed a broken webMAN setup on HFW 4.93, installed the PS3-specific Data Pack 5.00 and documented the exact install order: Data Pack, Option File, Rebuild Database.',
       'Delivered a working Master League with Alianza Lima and the full Copa Movistar squads; published on GitHub Releases with an English/Spanish guide and checksums.'
     ],
+    image: copaMovistarLogo.src,
     url: 'https://github.com/AnthonyLzq/pes2013-ps3-copa-movistar-pack',
     links: [
       {
