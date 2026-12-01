@@ -17,7 +17,7 @@ export interface Props {
   status?: string
   highlights?: string[]
   url?: string
-  tech: Tech[]
+  tech?: Tech[]
   objectFit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down'
   boxSizing?: 'border-box' | 'content-box'
   paddingTop?: string
@@ -32,7 +32,7 @@ const {
   status,
   highlights = [],
   url,
-  tech,
+  tech = [],
   objectFit = 'contain',
   boxSizing = 'border-box',
   paddingTop = '1rem'
@@ -89,10 +89,16 @@ const actions = links ?? (url ? [{ href: url, label: 'Open project' }] : [])
           </ul>
         )
       }
-      <h4>Tech stack:</h4>
-      <div id='stack_container'>
-        {tech.map(t => <Icon href={t.url} image={t.image} name={t.name} />)}
-      </div>
+      {
+        tech.length > 0 && (
+          <>
+            <h4>Tech stack:</h4>
+            <div id='stack_container'>
+              {tech.map(t => <Icon href={t.url} image={t.image} name={t.name} />)}
+            </div>
+          </>
+        )
+      }
       {
         actions.length > 0 && (
           <div class='project-actions'>
