@@ -1,6 +1,48 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import ExperienceTimeline from '../components/Experience'
+import ExperienceTimeline from '../components/ExperienceTimeline.astro'
+import '../styles/vertical-timeline.css'
+import type { ExperienceJob } from '../components/ExperienceTimeline.astro'
+
+const jobs: ExperienceJob[] = [
+  {
+    title: 'Sr. Node.js Developer',
+    company: 'Distillery',
+    companyUrl: 'https://distillery.com',
+    place: 'Buenos Aires, Argentina',
+    date: 'June 2022 - Present',
+    current: true,
+    description:
+      'Sr. Node.js developer building backend services across Distillery engagements: a car purchasing and sales integration (Node.js - TypeScript - NestJS), an authentication and payments platform (TypeScript - Fastify - AWS Lambda) and an automated PII search and removal service (TypeScript - Koa - RabbitMQ - Puppeteer).'
+  },
+  {
+    title: 'Backend Developer',
+    company: 'Kashin',
+    companyUrl: 'https://kashin.app',
+    place: 'Lima, Peru',
+    date: 'November 2021 - June 2022',
+    description:
+      'Backend developer in charge of APIs built with a Node.js - TypeScript - MongoDB - RabbitMq - Puppeteer stack. Also, developer in charge of automation integrations.'
+  },
+  {
+    title: 'Full Stack Developer',
+    company: 'Chazki',
+    companyUrl: 'https://chazki.com',
+    place: 'Lima, Peru',
+    date: 'June 2020 - June 2022',
+    description:
+      'Full Stack Developer and TI support of a multi country B2B retail system built with a Java - Angular - MERN - GraphQL stack.'
+  },
+  {
+    title: 'SRE maintainer',
+    company: 'Krowdy',
+    companyUrl: 'https://krowdy.com',
+    place: 'Lima, Peru',
+    date: 'February 2020 - April 2020',
+    description:
+      'MERN developer, and responsible for the system availability and the response in case of emergency.'
+  }
+]
 ---
 
 <Layout
@@ -8,5 +50,5 @@ import ExperienceTimeline from '../components/Experience'
   description='Professional experience of Anthony Luzquiños as a Full Stack and Node.js developer working with TypeScript, React, APIs and automation.'
 >
   <h1>Experience</h1>
-  <ExperienceTimeline client:only='react' />
+  <ExperienceTimeline jobs={jobs} />
 </Layout>
