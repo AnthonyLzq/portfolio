@@ -1,0 +1,221 @@
+---
+import { SEO } from 'astro-seo'
+
+import Header from '../components/Header.astro'
+import { postFrontmatterSchema } from '../schemas/postFrontmatter'
+import { SITE } from '../site'
+import profilePhoto from '../static/images/profile.png'
+
+export interface Props {
+  frontmatter: unknown
+}
+
+const frontmatter = postFrontmatterSchema.parse(Astro.props.frontmatter)
+const title = `${frontmatter.title} | ${SITE.name}`
+const description = frontmatter.description
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href
+const defaultImage = new URL(profilePhoto.src, SITE.url).href
+const image = frontmatter.image?.url ?? defaultImage
+const imageAlt = frontmatter.image?.alt ?? title
+const publishedTime = new Date(frontmatter.pubDate).toISOString()
+const author = frontmatter.author ?? SITE.author
+---
+
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width' />
+    <link rel='icon' href='/favicon.ico' />
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonicalUrl}
+      openGraph={{
+        basic: {
+          title,
+          type: 'article',
+          image,
+          url: canonicalUrl
+        },
+        optional: {
+          description,
+          locale: SITE.locale,
+          siteName: SITE.name
+        },
+        image: {
+          alt: imageAlt
+        },
+        article: {
+          publishedTime,
+          authors: [author],
+          section: 'Video Game Preservation',
+          tags: frontmatter.tags
+        }
+      }}
+      twitter={{
+        card: 'summary_large_image',
+        creator: SITE.twitterHandle,
+        description,
+        image,
+        imageAlt,
+        site: SITE.twitterHandle,
+        title
+      }}
+      extend={{
+        link: [{ rel: 'icon', href: '/favicon.ico' }]
+      }}
+    />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <article class='guide-article'>
+        <slot />
+        <p class='guide-back'>
+          <a href='/preservation'>&larr; Back to Video Game Preservation</a>
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    font-family: system-ui, sans-serif;
+  }
+
+  .guide-article {
+    max-width: 100%;
+    min-width: 0;
+    width: 800px;
+    box-sizing: border-box;
+  }
+
+  .guide-article h1 {
+    font-size: 2.2rem;
+    line-height: 1.25;
+    margin: 0 0 1rem;
+  }
+
+  .guide-article h2 {
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 1.5rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .guide-article h3 {
+    font-size: 1.2rem;
+    margin: 1.8rem 0 0.8rem;
+  }
+
+  .guide-article p,
+  .guide-article li {
+    color: #1f2937;
+    line-height: 1.7;
+  }
+
+  .guide-article img {
+    border-radius: 0.5rem;
+    display: block;
+    height: auto;
+    margin: 1rem 0;
+    max-width: 100%;
+  }
+
+  .guide-article table {
+    border-collapse: collapse;
+    display: block;
+    font-size: 0.95rem;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .guide-article th,
+  .guide-article td {
+    border: 1px solid #e5e7eb;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .guide-article th {
+    background: #f9fafb;
+    font-weight: 700;
+  }
+
+  .guide-article tbody tr:nth-child(odd) {
+    background: #fafafa;
+  }
+
+  .guide-article :not(pre) > code {
+    background: #f3f4f6;
+    border-radius: 0.25rem;
+    color: #6b21a8;
+    font-size: 0.9em;
+    padding: 0.1rem 0.35rem;
+  }
+
+  .guide-article pre {
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+
+  .guide-article ul,
+  .guide-article ol {
+    padding-left: 1.4rem;
+  }
+
+  .guide-article li + li {
+    margin-top: 0.35rem;
+  }
+
+  .guide-article blockquote {
+    border-left: 4px solid #e5e7eb;
+    color: #6b7280;
+    margin: 1rem 0;
+    padding-left: 1rem;
+  }
+
+  .guide-article .guide-back {
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.95rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+  }
+
+  .guide-article .guide-back a {
+    color: #6b21a8;
+    text-decoration: none;
+  }
+
+  .guide-article .guide-back a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .guide-article {
+      width: 90%;
+    }
+  }
+</style>
+
+<style>
+  main {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+    min-width: 0;
+    padding: 1rem 2rem;
+    width: 100%;
+  }
+
+  body {
+    background-color: #f6f6f6;
+    margin: 0;
+  }
+</style>
