@@ -4,7 +4,6 @@ import ProjectItem, {
 } from '../components/ProjectItem.astro'
 import Layout from '../layouts/Layout.astro'
 import acecomLogo from '../static/images/acecom-logo.svg'
-import copaMovistarLogo from '../static/images/copa-movistar.png'
 import extendImagesLogo from '../static/images/extend-images-logo.png'
 import uniLogo from '../static/images/uni-logo-transparente-granate.png'
 import { tech } from '../utils'
@@ -175,37 +174,6 @@ const projects: ProjectItemProps[] = [
     tech: [tech.astro, tech.typescript, tech.react]
   },
   {
-    title: 'PES 2013 PS3 - Copa Movistar 2013 Pack',
-    description:
-      'Restoration pack to play the Peruvian league in PES 2013 PS3.',
-    role: 'Preservation / packaging',
-    status: 'Open source',
-    highlights: [
-      'Rescued and verified a 2013 option file whose original links were all dead.',
-      'Documented the exact install order: Data Pack 5.00 PS3, Option File, Rebuild Database.',
-      'Published on GitHub Releases with a bilingual guide and checksums.'
-    ],
-    image: copaMovistarLogo.src,
-    url: 'https://github.com/AnthonyLzq/pes2013-ps3-copa-movistar-pack',
-    links: [
-      {
-        href: 'https://github.com/AnthonyLzq/pes2013-ps3-copa-movistar-pack',
-        label: 'View repo',
-        variant: 'primary'
-      },
-      {
-        href: 'https://github.com/AnthonyLzq/pes2013-ps3-copa-movistar-pack/releases/download/v1.0.0/PES2013_PS3_CopaMovistar2013_LigaPeruana_BLUS31029.zip',
-        label: 'Download pack',
-        variant: 'secondary'
-      },
-      {
-        href: 'https://archive.org/details/pes-2013-ps3-copa-movistar-2013-pack-blus31029',
-        label: 'Internet Archive',
-        variant: 'secondary'
-      }
-    ]
-  },
-  {
     title: 'Sum Time',
     description: 'Sum time in hours, minutes and seconds.',
     role: 'Utility app',
@@ -214,6 +182,8 @@ const projects: ProjectItemProps[] = [
       'Small utility for adding durations in hours, minutes and seconds.',
       'Built as a lightweight Astro and React application.'
     ],
+    image:
+      'https://raw.githubusercontent.com/AnthonyLzq/SumTime/master/public/st-logo.png',
     url: 'https://st.anthonylzq.dev',
     links: [
       {
@@ -233,6 +203,8 @@ const projects: ProjectItemProps[] = [
       'Generates CSS color shades for interface work.',
       'Built as a lightweight Astro and React application.'
     ],
+    image:
+      'https://raw.githubusercontent.com/AnthonyLzq/ColorGenerator/master/public/cg-logo.png',
     url: 'https://cg.anthonylzq.dev',
     links: [
       {
