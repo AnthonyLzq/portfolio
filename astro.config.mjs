@@ -12,7 +12,8 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkReadingTime]
-    })
+    }),
+    shikiConfig: { theme: 'github-light' }
   },
   integrations: [react(), sitemap()]
 })

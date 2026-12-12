@@ -76,6 +76,19 @@ const author = frontmatter.author ?? SITE.author
   </body>
 </html>
 
+<style is:global>
+  article img {
+    height: auto;
+    max-width: 100%;
+  }
+
+  article pre {
+    background-color: #f6f8fa !important;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+  }
+</style>
+
 <style is:inline>
   :root {
     --accent: 124, 58, 237;
