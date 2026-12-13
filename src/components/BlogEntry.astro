@@ -64,10 +64,22 @@ const {
 
 <style>
   article {
+    display: flex;
+    flex-direction: column;
     padding: 1rem;
     border: 1px solid lightblue;
     border-radius: 20px;
     overflow: hidden;
+  }
+
+  article a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  article a > p {
+    flex: 1;
   }
 
   .media {
