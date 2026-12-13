@@ -18,6 +18,12 @@ repository.
 - Available `Tech` keys are defined in `src/utils/tech.ts`. Use only
   keys that genuinely apply to the project.
 
+## Guide conventions
+
+- When documenting problems and their solutions in a guide, prefer the
+  table format **Problem | Cause | Fix** over prose lists or separate
+  subsections, whenever the content allows it.
+
 ## Before pushing
 
 - Run `pnpm build` (and ideally `pnpm check`) — the site must build.
