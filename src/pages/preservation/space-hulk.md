@@ -12,7 +12,7 @@ tags: ["DOS/4GW","1993"]
 
 ## Source used
 
-**Verified primary source:** [`Space-Hulk_DOS_EN_ISO-Version.zip`](https://www.myabandonware.com/game/space-hulk-20g) from MyAbandonware, SHA-256 `efe4f2f082c510023320b26588ac2484ec1610637e803a8d9efa3d2847de00a2` (32,370,130 bytes), verified against the original distribution on both the Mac and the Ally X copy. The zip holds `Space_Hulk_ISO/Space Hulk.bin` (51,908,640 bytes) + `Space Hulk.cue` (TRACK 01 MODE1/2352). The EN/DE/FR manuals and the missions book ship as PDFs inside the ISO (`ENGLISH/MANUAL.pdf`, `MISSIONS.pdf`, …); no separate scan is needed. Preserved in [`space-hulk-pc-preservation`](https://github.com/AnthonyLzq/space-hulk-pc-preservation); the Archive.org item is pending the owner's order.
+**Verified primary source:** [`Space-Hulk_DOS_EN_ISO-Version.zip`](https://www.myabandonware.com/game/space-hulk-20g) from MyAbandonware, SHA-256 `efe4f2f082c510023320b26588ac2484ec1610637e803a8d9efa3d2847de00a2` (32,370,130 bytes), verified against the original distribution on both the Mac and the Ally X copy. The zip holds `Space_Hulk_ISO/Space Hulk.bin` (51,908,640 bytes) + `Space Hulk.cue` (TRACK 01 MODE1/2352). The EN/DE/FR manuals and the missions book ship as PDFs inside the ISO (`ENGLISH/MANUAL.pdf`, `MISSIONS.pdf`, …); no separate scan is needed. Preserved in [`space-hulk-pc-preservation`](https://github.com/AnthonyLzq/space-hulk-pc-preservation) and mirrored on [Archive.org](https://archive.org/details/space-hulk-pc-preservation-pack).
 
 ## Install (ROG Ally X)
 
