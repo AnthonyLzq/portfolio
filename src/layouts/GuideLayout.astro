@@ -145,6 +145,31 @@ const author = frontmatter.author ?? SITE.author
     font-weight: 700;
   }
 
+  .guide-article .compact-table td {
+    overflow-wrap: anywhere;
+  }
+
+  .guide-article details.hash {
+    display: inline;
+  }
+
+  .guide-article details.hash summary {
+    cursor: pointer;
+    display: inline;
+    list-style: none;
+  }
+
+  .guide-article details.hash summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .guide-article details.hash .hash-full {
+    display: block;
+    margin-top: 0.35rem;
+    user-select: all;
+    word-break: break-all;
+  }
+
   .guide-article tbody tr:nth-child(odd) {
     background: #fafafa;
   }

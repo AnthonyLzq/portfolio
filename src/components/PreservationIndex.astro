@@ -1,0 +1,343 @@
+---
+import type { ImageMetadata } from 'astro'
+import BlogEntry from './BlogEntry.astro'
+import Layout from '../layouts/Layout.astro'
+
+type GuideFrontmatter = {
+  title: string
+  pubDate: string
+  description: string
+  minutesRead: string
+  tags: string[]
+}
+
+type Guide = {
+  frontmatter: GuideFrontmatter
+  url: string
+  slug: string
+}
+
+type Cover = {
+  file: string
+  fit?: 'cover' | 'contain'
+  position?: string
+}
+
+const coverModules = import.meta.glob<ImageMetadata>(
+  '../static/images/preservation/*/*.{png,jpg,jpeg}',
+  { eager: true, import: 'default' }
+)
+
+const COVERS: Record<string, Cover> = {
+  'space-crusade': { file: 'space-crusade/space-crusade-1992-cover-1.png' },
+  'hercules-action-game': {
+    file: 'hercules-action-game/hercules-cover-2.jpg'
+  },
+  'tarzan-action-game': {
+    file: 'tarzan-action-game/tarzan-cover-2.png',
+    position: 'right center'
+  },
+  'hp1-sorcerers-stone': {
+    file: 'hp1-sorcerers-stone/harry-potter-1-cover-3.jpg'
+  },
+  'hp2-chamber-of-secrets': {
+    file: 'hp2-chamber-of-secrets/harry-potter-2-cover-2.png'
+  },
+  'hp3-prisoner-of-azkaban': {
+    file: 'hp3-prisoner-of-azkaban/harry-potter-3-cover-2.png'
+  },
+  'hp4-goblet-of-fire': {
+    file: 'hp4-goblet-of-fire/harry-potter-4-cover-3.jpg'
+  },
+  'hp5-order-of-the-phoenix': {
+    file: 'hp5-order-of-the-phoenix/harry-potter-5-cover-3.jpg'
+  },
+  'hp6-half-blood-prince': {
+    file: 'hp6-half-blood-prince/harry-potter-6-cover-2.png'
+  },
+  'hp7-deathly-hallows-part-1': {
+    file: 'hp7-deathly-hallows-part-1/harry-potter-7-part-1-cover-2.png'
+  },
+  'hp8-deathly-hallows-part-2': {
+    file: 'hp8-deathly-hallows-part-2/harry-potter-7-part-2-cover-2.jpg'
+  },
+  'pes2013-copa-movistar-pack': {
+    file: 'pes2013-copa-movistar-pack/copa-movistar.png',
+    fit: 'contain'
+  }
+}
+
+const coverFor = (slug: string) => {
+  const cover = COVERS[slug]
+  return cover
+    ? {
+        src: coverModules[`../static/images/preservation/${cover.file}`]?.src,
+        fit: cover.fit,
+        position: cover.position
+      }
+    : undefined
+}
+
+const guides = await Promise.all(
+  Object.entries(import.meta.glob<Guide>('../pages/preservation/*.md')).map(
+    ([path, loader]) =>
+      loader().then(post => ({
+        ...post,
+        slug: path.replace('../pages/preservation/', '').replace('.md', '')
+      }))
+  )
+)
+
+const SERIES = [
+  {
+    short: 'Space Crusade',
+    title: 'Space Crusade (1992, DOS)',
+    description:
+      'Gremlin Graphics\' 1992 Warhammer 40,000 strategy game, playable again on handhelds.',
+    repo: {
+      href: 'https://github.com/AnthonyLzq/space-crusade-pc-preservation',
+      label: 'space-crusade-pc-preservation'
+    },
+    mirror: {
+      href: 'https://archive.org/details/space-crusade-pc-preservation-pack',
+      label: 'Archive.org'
+    },
+    match: (slug: string) => slug.startsWith('space-crusade')
+  },
+  {
+    short: 'Disney classics',
+    title: 'Disney classics: Hercules (1997) and Tarzan (1999)',
+    description:
+      'Eurocom DirectDraw/Glide-era engine family for Hercules (1997) and Tarzan (1999).',
+    repo: {
+      href: 'https://github.com/AnthonyLzq/disney-classics-pc-preservation',
+      label: 'disney-classics-pc-preservation'
+    },
+    mirror: {
+      href: 'https://archive.org/details/disney-classics-pc-preservation-pack',
+      label: 'Archive.org'
+    },
+    match: (slug: string) =>
+      slug.startsWith('hercules') || slug.startsWith('tarzan')
+  },
+  {
+    short: 'Harry Potter PC',
+    title: 'Harry Potter PC series (2001-2011)',
+    description: 'Three engine generations across the 8-game saga (2001-2011).',
+    repo: {
+      href: 'https://github.com/AnthonyLzq/harry-potter-pc-preservation',
+      label: 'harry-potter-pc-preservation'
+    },
+    mirror: {
+      href: 'https://archive.org/details/harry-potter-pc-preservation-pack',
+      label: 'Archive.org'
+    },
+    match: (slug: string) => slug.startsWith('hp')
+  },
+  {
+    short: 'PES 2013',
+    title: 'PES 2013 (PS3): Copa Movistar 2013',
+    description: 'Copa Movistar 2013 Peruvian league pack for BLUS31029 (PS3).',
+    repo: {
+      href: 'https://github.com/AnthonyLzq/pes2013-ps3-copa-movistar-pack',
+      label: 'pes2013-ps3-copa-movistar-pack'
+    },
+    mirror: {
+      href: 'https://archive.org/details/pes-2013-ps3-copa-movistar-2013-pack-blus31029',
+      label: 'Archive.org'
+    },
+    match: (slug: string) => slug.startsWith('pes')
+  }
+].map(series => ({
+  ...series,
+  guides: guides
+    .filter(guide => series.match(guide.slug))
+    .sort((a, b) => a.slug.localeCompare(b.slug))
+    .map(guide => ({ ...guide, cover: coverFor(guide.slug) }))
+}))
+
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+---
+
+<Layout
+  title='Video Game Preservation | AnthonyLzq'
+  description='Compatibility engineering for dead-and-abandoned games: the Harry Potter PC series, Disney classics, Space Crusade and a PES 2013 PS3 pack, fully playable and documented end to end.'
+>
+  <div class='preservation-page'>
+    <h1>Video Game Preservation</h1>
+    <p class='preservation-intro'>
+      Compatibility engineering and preservation work for dead-and-abandoned
+      games, documented end to end: working configurations, every problem with
+      its cause and fix, and the final verified stack, per game.
+    </p>
+
+    <nav class='series-toc' aria-label='Series'>
+      <span>Jump to:</span>
+      {SERIES.map(series => <a href={`#${slugify(series.short)}`}>{series.short}</a>)}
+    </nav>
+
+    {
+      SERIES.map(series => (
+        <section class='series' id={slugify(series.short)}>
+          <h2>{series.title}</h2>
+          <p class='series-desc'>{series.description}</p>
+          <p class='series-meta'>
+            Preserved in <a href={series.repo.href}>{series.repo.label}</a>{' '}
+            and mirrored on <a href={series.mirror.href}>{series.mirror.label}</a>
+          </p>
+          <div class='guides-grid'>
+            {series.guides.map(guide => (
+              <BlogEntry
+                title={guide.frontmatter.title}
+                pubDate={guide.frontmatter.pubDate}
+                description={guide.frontmatter.description}
+                minutesRead={guide.frontmatter.minutesRead}
+                tags={guide.frontmatter.tags}
+                url={guide.url}
+                headingLevel='h3'
+                image={guide.cover?.src}
+                imageFit={guide.cover?.fit}
+                imagePosition={guide.cover?.position}
+              />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <h2>Credits</h2>
+    <ul class='credits'>
+      <li>
+        <strong>Daemon Tools Lite</strong>: the virtual CD-ROM stack that
+        exposes a full audio-CD table of contents with redbook playback
+        emulation, which restores Tarzan's original soundtrack (WinCDEmu and
+        Windows' native ISO mount were tested and expose data-only TOCs).
+      </li>
+      <li>
+        <strong>dgVoodoo 2</strong> by Dege: D3D9 borderless output that avoids
+        exclusive mode-set hangs (Goblet of Fire).
+      </li>
+      <li>
+        <strong>dxwrapper</strong> by Elisha Riedlinger: used as
+        <code>dsound.dll</code> to restore DirectSound functionality on Windows
+        11 24H2+ for RenderWare games (Goblet of Fire, Order of the Phoenix).
+      </li>
+      <li>
+        <strong>Fix Enhancers</strong> (Chip, JokerAlex21, Blankname): the
+        Order of the Phoenix <code>hpootpfix</code> resolution/aspect/FOV
+        wrapper, based on Riedlinger's wrapper.
+      </li>
+      <li>
+        <strong>PCGamingWiki</strong>: the community wiki where several of
+        these fixes are documented.
+      </li>
+    </ul>
+
+    <p class='source-note'>
+      These guides are living documents; this section mirrors their current
+      state, so future updates propagate here.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .preservation-page {
+    margin-inline: auto;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .preservation-intro {
+    color: #333;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .series-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin: 1.25rem 0 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-left: 3px solid #6b21a8;
+    background: #faf5ff;
+    font-size: 0.9rem;
+  }
+
+  .series-toc span {
+    color: #6b7280;
+  }
+
+  .series-toc a {
+    color: #6b21a8;
+    text-decoration: none;
+  }
+
+  .series-toc a:hover {
+    text-decoration: underline;
+  }
+
+  .series {
+    margin-top: 2.5rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .series h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .series-desc {
+    color: #333;
+    margin-bottom: 0.5rem;
+  }
+
+  .series-meta {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .series-meta a {
+    color: #6b21a8;
+    text-decoration: none;
+  }
+
+  .series-meta a:hover {
+    text-decoration: underline;
+  }
+
+  .guides-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  }
+
+  code {
+    background: #f3f4f6;
+    border-radius: 0.25rem;
+    color: #6b21a8;
+    font-size: 0.9em;
+    padding: 0.1rem 0.35rem;
+  }
+
+  .credits li + li {
+    margin-top: 0.5rem;
+  }
+
+  .source-note {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (max-width: 480px) {
+    .guides-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
