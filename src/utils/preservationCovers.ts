@@ -24,6 +24,10 @@ const coverModules = import.meta.glob<ImageMetadata>(
 )
 
 const COVERS: Record<string, CoverEntry> = {
+  'claw': {
+    file: 'claw/claw-1997-cover-horizontal.webp',
+    heroFile: 'claw/claw-1997-hero.webp'
+  },
   'space-crusade': { file: 'space-crusade/space-crusade-1992-cover-1.webp' },
   'space-hulk': { file: 'space-hulk/space-hulk-cover-2.png' },
   'hercules-action-game': {

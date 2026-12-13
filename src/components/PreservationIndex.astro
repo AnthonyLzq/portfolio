@@ -29,6 +29,22 @@ const guides = await Promise.all(
 
 const SERIES = [
   {
+    short: 'Claw',
+    title: 'Claw (1997, Windows)',
+    description:
+      'Monolith\'s 1997 pirate platformer, running again on handhelds with dgVoodoo 2 and a Steam Input layout.',
+    repo: {
+      href: 'https://github.com/AnthonyLzq/claw-pc-preservation',
+      label: 'claw-pc-preservation'
+    },
+    mirror: {
+      href: 'https://archive.org/details/claw-pc-preservation-pack',
+      label: 'Archive.org'
+    },
+    games: [],
+    match: (slug: string) => slug.startsWith('claw')
+  },
+  {
     short: 'Warhammer 40K',
     title: 'Warhammer 40,000 PC series (1992-1993)',
     description:
