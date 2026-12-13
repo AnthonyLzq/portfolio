@@ -1,5 +1,6 @@
 ---
 title: 'How to Create Custom Headers with Express and TypeScript'
+seoTitle: 'Custom Headers with Express and TypeScript | AnthonyLzq'
 pubDate: 2021-10-17
 description: 'Brief explanation of how to create Custom Headers with Express and Typescript'
 author: 'AnthonyLzq'

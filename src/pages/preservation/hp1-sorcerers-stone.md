@@ -1,7 +1,7 @@
 ---
 title: "Harry Potter and the Sorcerer's Stone (PC, 2001)"
 pubDate: '2026-12-11T12:00:00Z'
-description: "Unreal Engine 1 configuration fixes, Steam Input recipe and the session-0 launch trap, documented while making the 2001 game fully playable on a modern Windows handheld."
+description: "Unreal Engine 1 configuration fixes, Steam Input recipe and the session-0 launch trap, making the 2001 game fully playable on a Windows handheld."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["Unreal Engine 1","2001"]

@@ -1,7 +1,7 @@
 ---
 title: "Space Hulk (PC/DOS, 1993)"
 pubDate: '2026-12-13T15:11:19Z'
-description: "DOS/4GW-era EA strategy game running again on a handheld: the MAIN.exe argument interface decoded, HULK.bat written by hand, DOSBox Staging configs and a Steam wrapper, with the full problem/fix table."
+description: "DOS/4GW-era EA strategy game running again on a handheld: MAIN.exe argument interface decoded, HULK.bat written by hand, DOSBox configs and a Steam wrapper."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["DOS/4GW","1993"]

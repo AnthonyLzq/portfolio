@@ -1,7 +1,7 @@
 ---
 title: "Space Crusade (PC/DOS, 1992)"
 pubDate: '2026-12-13T02:48:54Z'
-description: "Two-path preservation for Gremlin's 1992 Warhammer 40,000 strategy game: manual word check with the verbatim manual transcription, or the manual-check-removed build for handhelds; RNC-packed binary fully mapped, DOSBox Staging configs and a Steam Input layout."
+description: "Two-path preservation for Gremlin's 1992 Warhammer 40,000 strategy game: manual word check via the verbatim transcription, or the check-removed build for handhelds."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["Gremlin engine","1992"]

@@ -7,7 +7,7 @@ h1 {
   --right-width: calc(100% - var(--left-width));
   display: flex;
   flex: 1;
-  height: calc(100vh - 66px - 80.88px - 2rem);
+  height: calc(100vh - 66px - 80.88px - 2rem - 30px);
   overflow: hidden;
   align-items: center;
 }

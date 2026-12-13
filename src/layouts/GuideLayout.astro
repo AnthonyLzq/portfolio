@@ -12,7 +12,7 @@ export interface Props {
 }
 
 const frontmatter = postFrontmatterSchema.parse(Astro.props.frontmatter)
-const title = `${frontmatter.title} | ${SITE.name}`
+const title = frontmatter.seoTitle ?? `${frontmatter.title} | ${SITE.name}`
 const description = frontmatter.description
 const canonicalPath = Astro.url.pathname.endsWith('/')
   ? Astro.url.pathname

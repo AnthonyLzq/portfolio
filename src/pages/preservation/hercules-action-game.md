@@ -1,7 +1,7 @@
 ---
 title: "Disney's Hercules Action Game (PC, 1997)"
 pubDate: '2026-12-11T18:00:00Z'
-description: "DirectDraw-era Eurocom engine with its own wrappers, GOG silent install and a Steam Input keyboard layout, documented while making the 1997 game fully playable on a modern Windows handheld."
+description: "DirectDraw-era Eurocom engine with its own wrappers, GOG silent install and a Steam Input keyboard layout, making the 1997 game fully playable on a handheld."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["DirectDraw","1997"]

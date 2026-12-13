@@ -1,7 +1,7 @@
 ---
 title: "Harry Potter and the Chamber of Secrets (PC, 2002)"
 pubDate: '2026-12-11T12:00:00Z'
-description: "Broken render-device keys (SoftDrv/Glide missing DLL), Wwise-vs-DirectSound log locations and the display idle timeout, documented while making the 2002 game fully playable on a modern Windows handheld."
+description: "Broken render-device keys (SoftDrv/Glide missing DLL), Wwise-vs-DirectSound log locations and the display idle timeout, making the 2002 game fully playable."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["Unreal Engine 1","2002"]

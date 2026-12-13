@@ -1,5 +1,6 @@
 ---
 title: 'How to Create Global Variables in TypeScript with Node.js'
+seoTitle: 'Global Variables in TypeScript with Node.js | AnthonyLzq'
 pubDate: 2021-12-12
 description: 'Brief explanation of how to create Global Variables in TS with Node.js'
 author: 'AnthonyLzq'

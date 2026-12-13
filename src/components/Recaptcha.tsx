@@ -224,7 +224,6 @@ const Recaptcha = () => {
 
   return (
     <>
-      <h1>Contact me</h1>
       <div className='container'>
         <div className='body'>
           <section className='dots'>

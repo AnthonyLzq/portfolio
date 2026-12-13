@@ -1,5 +1,6 @@
 ---
 title: "PES 2013 (PS3): Copa Movistar 2013 (Peruvian League) full pack"
+seoTitle: 'PES 2013 (PS3): Copa Movistar 2013 | AnthonyLzq'
 pubDate: '2026-12-01T12:00:00Z'
 description: "Verified Option File and PS3 Data Pack 5.00 installation guide for Master League with Alianza Lima on HEN 3.5.0 / HFW 4.93, documented while restoring the pack."
 author: 'AnthonyLzq'

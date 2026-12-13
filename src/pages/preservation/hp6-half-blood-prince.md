@@ -1,7 +1,7 @@
 ---
 title: "Harry Potter and the Half-Blood Prince (PC, 2009)"
 pubDate: '2026-12-11T12:00:00Z'
-description: "ASI resolution mod for the Pensieve menu, pc subfolder structure and native gamepad mode, documented while making the 2009 game fully playable on a modern Windows handheld."
+description: "ASI resolution mod for the Pensieve menu, pc subfolder structure and native gamepad mode, making the 2009 game fully playable on a handheld."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["RenderWare","2009"]

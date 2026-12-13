@@ -1,7 +1,8 @@
 ---
 title: "Harry Potter and the Deathly Hallows Part 2 (PC, 2011)"
+seoTitle: 'Harry Potter and the Deathly Hallows Part 2 | AnthonyLzq'
 pubDate: '2026-12-11T12:00:00Z'
-description: "External crack verification with Defender exclusions and VirusTotal methodology, plus Wwise audio, documented while making the 2011 game fully playable on a modern Windows handheld."
+description: "External crack verification with Defender exclusions and VirusTotal methodology, plus Wwise audio, making the 2011 game fully playable on a handheld."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["RenderWare","2011"]

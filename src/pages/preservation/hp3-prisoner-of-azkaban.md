@@ -1,7 +1,7 @@
 ---
 title: "Harry Potter and the Prisoner of Azkaban (PC, 2004)"
 pubDate: '2026-12-11T12:00:00Z'
-description: "MenuViewport + FullscreenViewport native-resolution fix, safe Escape mapping and in-game binds, documented while making the 2004 game fully playable on a modern Windows handheld."
+description: "MenuViewport + FullscreenViewport native-resolution fix, safe Escape mapping and in-game binds, making the 2004 game fully playable on a handheld."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["Unreal Engine 1","2004"]

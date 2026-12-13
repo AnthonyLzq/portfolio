@@ -1,7 +1,8 @@
 ---
 title: "Harry Potter and the Deathly Hallows Part 1 (PC, 2010)"
+seoTitle: 'Harry Potter and the Deathly Hallows Part 1 | AnthonyLzq'
 pubDate: '2026-12-11T12:00:00Z'
-description: "Segmented parallel downloads, Wwise audio without the dsound wrapper and native XInput, documented while making the 2010 game fully playable on a modern Windows handheld."
+description: "Segmented parallel downloads, Wwise audio without the dsound wrapper and native XInput, making the 2010 game fully playable on a handheld."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["RenderWare","2010"]

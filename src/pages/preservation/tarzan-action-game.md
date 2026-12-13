@@ -1,7 +1,7 @@
 ---
 title: "Disney's Tarzan Action Game (PC, 1999)"
 pubDate: '2026-12-11T18:30:00Z'
-description: "Full redbook CD-DA restoration through a virtual CD-ROM stack, the game's recovery-mode screen demystified, Steam overlay and launch-chain findings, and a keyboard layout for the handheld, documented while making the 1999 game fully playable."
+description: "Full redbook CD-DA restoration through a virtual CD-ROM stack, the recovery-mode screen demystified and a keyboard layout, making the 1999 game fully playable."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["Glide","1999"]

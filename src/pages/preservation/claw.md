@@ -1,7 +1,7 @@
 ---
 title: "Claw (PC/Windows, 1997)"
 pubDate: '2026-12-13T20:58:21Z'
-description: "Monolith's 1997 pirate platformer running again on a handheld: the Nero mdf/mds image converted to a mountable ISO, the 16-bit installer bypassed, Patch 1.3 + No-CD, dgVoodoo 2 for DirectDraw and a Steam Input layout."
+description: "Monolith's 1997 pirate platformer playable again on a handheld: Nero image to ISO, installer bypassed, Patch 1.3 + No-CD, dgVoodoo 2 and a Steam Input layout."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["Monolith engine","1997"]

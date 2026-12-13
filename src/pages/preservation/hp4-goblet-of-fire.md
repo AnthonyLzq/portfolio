@@ -1,7 +1,7 @@
 ---
 title: "Harry Potter and the Goblet of Fire (PC, 2005)"
 pubDate: '2026-12-11T12:00:00Z'
-description: "First RenderWare era: interactive installer resolution page, dgVoodoo borderless output, dxwrapper dsound and a controller registry database, documented while making the 2005 game fully playable on a modern Windows handheld."
+description: "First RenderWare era: installer resolution page, dgVoodoo borderless output, dxwrapper dsound and a controller registry database, making the 2005 game playable."
 author: 'AnthonyLzq'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["RenderWare","2005"]

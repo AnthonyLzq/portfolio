@@ -7,5 +7,18 @@ import { Recaptcha } from '../components/Recaptcha'
   title='Contact me | AnthonyLzq'
   description='Contact Anthony Luzquiños for full stack development, TypeScript, React and Node.js projects.'
 >
+  <h1>Contact me</h1>
+  <p class='contact-intro'>
+    Have a project in mind or a question? Send a message below, or reach me
+    through the social links.
+  </p>
   <Recaptcha client:only='react' />
 </Layout>
+
+<style>
+  .contact-intro {
+    color: #333;
+    margin: 0 0 1rem;
+    max-width: 60ch;
+  }
+</style>

@@ -17,6 +17,7 @@ const postFrontmatterSchema = z.object({
   description: z.string(),
   image: postImageSchema.optional(),
   pubDate: validDateInput,
+  seoTitle: z.string().optional(),
   tags: z.array(z.string()),
   title: z.string()
 })
