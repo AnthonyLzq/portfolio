@@ -70,6 +70,13 @@ const author = frontmatter.author ?? SITE.author
     <Header />
     <main>
       <article class='guide-article'>
+        {
+          frontmatter.cover && (
+            <figure class='guide-cover'>
+              <img src={frontmatter.cover} alt={frontmatter.title} />
+            </figure>
+          )
+        }
         <slot />
         <p class='guide-back'>
           <a href='/preservation'>&larr; Back to Video Game Preservation</a>
@@ -89,6 +96,17 @@ const author = frontmatter.author ?? SITE.author
     min-width: 0;
     width: 800px;
     box-sizing: border-box;
+  }
+
+  .guide-cover {
+    margin: 0 0 2rem;
+  }
+
+  .guide-cover img {
+    border-radius: 0.75rem;
+    display: block;
+    height: auto;
+    width: 100%;
   }
 
   .guide-article h1 {
