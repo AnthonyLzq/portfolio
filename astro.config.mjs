@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://anthonylzq.dev',
+  site: 'https://www.anthonylzq.dev',
   markdown: {
     processor: unified({
       remarkPlugins: [remarkReadingTime]
