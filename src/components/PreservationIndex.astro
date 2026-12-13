@@ -30,6 +30,7 @@ const coverModules = import.meta.glob<ImageMetadata>(
 
 const COVERS: Record<string, Cover> = {
   'space-crusade': { file: 'space-crusade/space-crusade-1992-cover-1.png' },
+  'space-hulk': { file: 'space-hulk/space-hulk-cover-2.png' },
   'hercules-action-game': {
     file: 'hercules-action-game/hercules-cover-2.jpg'
   },
@@ -90,19 +91,32 @@ const guides = await Promise.all(
 
 const SERIES = [
   {
-    short: 'Space Crusade',
-    title: 'Space Crusade (1992, DOS)',
+    short: 'Warhammer 40K',
+    title: 'Warhammer 40,000 PC series (1992-1993)',
     description:
-      'Gremlin Graphics\' 1992 Warhammer 40,000 strategy game, playable again on handhelds.',
-    repo: {
-      href: 'https://github.com/AnthonyLzq/space-crusade-pc-preservation',
-      label: 'space-crusade-pc-preservation'
-    },
-    mirror: {
-      href: 'https://archive.org/details/space-crusade-pc-preservation-pack',
-      label: 'Archive.org'
-    },
-    match: (slug: string) => slug.startsWith('space-crusade')
+      'Space Crusade (1992) and Space Hulk (1993), two Warhammer 40,000 DOS classics running again on handhelds through DOSBox Staging.',
+    repo: null,
+    mirror: null,
+    games: [
+      {
+        label: 'Space Crusade',
+        repo: {
+          href: 'https://github.com/AnthonyLzq/space-crusade-pc-preservation',
+          label: 'space-crusade-pc-preservation'
+        },
+        mirror: {
+          href: 'https://archive.org/details/space-crusade-pc-preservation-pack',
+          label: 'Archive.org'
+        }
+      },
+      {
+        label: 'Space Hulk',
+        repo: null,
+        mirror: null
+      }
+    ],
+    match: (slug: string) =>
+      slug.startsWith('space-crusade') || slug.startsWith('space-hulk')
   },
   {
     short: 'Disney classics',
@@ -117,6 +131,7 @@ const SERIES = [
       href: 'https://archive.org/details/disney-classics-pc-preservation-pack',
       label: 'Archive.org'
     },
+    games: [],
     match: (slug: string) =>
       slug.startsWith('hercules') || slug.startsWith('tarzan')
   },
@@ -132,6 +147,7 @@ const SERIES = [
       href: 'https://archive.org/details/harry-potter-pc-preservation-pack',
       label: 'Archive.org'
     },
+    games: [],
     match: (slug: string) => slug.startsWith('hp')
   },
   {
@@ -146,6 +162,7 @@ const SERIES = [
       href: 'https://archive.org/details/pes-2013-ps3-copa-movistar-2013-pack-blus31029',
       label: 'Archive.org'
     },
+    games: [],
     match: (slug: string) => slug.startsWith('pes')
   }
 ].map(series => ({
@@ -185,10 +202,47 @@ const slugify = (value: string) =>
         <section class='series' id={slugify(series.short)}>
           <h2>{series.title}</h2>
           <p class='series-desc'>{series.description}</p>
-          <p class='series-meta'>
-            Preserved in <a href={series.repo.href}>{series.repo.label}</a>{' '}
-            and mirrored on <a href={series.mirror.href}>{series.mirror.label}</a>
-          </p>
+          {
+            (series.repo || series.mirror) && (
+              <p class='series-meta'>
+                {series.repo && (
+                  <>
+                    Preserved in{' '}
+                    <a href={series.repo.href}>{series.repo.label}</a>
+                  </>
+                )}
+                {series.repo && series.mirror && ' and '}
+                {series.mirror && (
+                  <>
+                    mirrored on{' '}
+                    <a href={series.mirror.href}>{series.mirror.label}</a>
+                  </>
+                )}
+              </p>
+            )
+          }
+          {
+            series.games.length > 0 && (
+              <ul class='series-games'>
+                {series.games.map(game => (
+                  <li>
+                    <strong>{game.label}:</strong>{' '}
+                    {game.repo ? (
+                      <a href={game.repo.href}>{game.repo.label}</a>
+                    ) : (
+                      'repo pending'
+                    )}
+                    {game.mirror && (
+                      <>
+                        {' · '}
+                        <a href={game.mirror.href}>{game.mirror.label}</a>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
           <div class='guides-grid'>
             {series.guides.map(guide => (
               <BlogEntry
@@ -308,6 +362,31 @@ const slugify = (value: string) =>
   }
 
   .series-meta a:hover {
+    text-decoration: underline;
+  }
+
+  .series-games {
+    color: #6b7280;
+    font-size: 0.9rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+
+  .series-games li + li {
+    margin-top: 0.25rem;
+  }
+
+  .series-games strong {
+    color: #333;
+  }
+
+  .series-games a {
+    color: #6b21a8;
+    text-decoration: none;
+  }
+
+  .series-games a:hover {
     text-decoration: underline;
   }
 
