@@ -32,14 +32,14 @@ const posts = await Promise.all(
       '@context': 'https://schema.org',
       '@type': 'Blog',
       name: 'Blog | AnthonyLzq',
-      url: 'https://anthonylzq.dev/blog/',
+      url: 'https://www.anthonylzq.dev/blog/',
       description:
         'Technical posts by Anthony Luzquiños about TypeScript, Node.js, APIs, databases and backend development.',
       author: { '@type': 'Person', name: 'Anthony Luzquiños' },
       blogPost: posts.map(post => ({
         '@type': 'BlogPosting',
         headline: post.frontmatter.title,
-        url: new URL(post.url, 'https://anthonylzq.dev').href
+        url: new URL(post.url, 'https://www.anthonylzq.dev').href
       }))
     })}
   />

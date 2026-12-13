@@ -6,5 +6,5 @@ export const SITE = {
   name: 'AnthonyLzq',
   title: 'Anthony Luzquiños - Full Stack Developer',
   twitterHandle: '@Anthony_Lzq',
-  url: 'https://anthonylzq.dev'
+  url: 'https://www.anthonylzq.dev'
 } as const
