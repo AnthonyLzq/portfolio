@@ -94,13 +94,21 @@ const jsonLd = {
       <article class='guide-article'>
         {
           cover && (
-            <figure class:list={['guide-cover', { logo: cover.fit === 'contain' }]}>
+            <figure
+              class:list={[
+                'guide-cover',
+                {
+                  logo: cover.logo === true,
+                  contain: cover.heroFit === 'contain'
+                }
+              ]}
+            >
               <img
-                src={cover.image.src}
+                src={cover.heroImage.src}
                 alt={frontmatter.title}
-                width={cover.image.width}
-                height={cover.image.height}
-                style={cover.position
+                width={cover.heroImage.width}
+                height={cover.heroImage.height}
+                style={cover.position && cover.heroFit !== 'contain'
                   ? `object-position: ${cover.position}`
                   : undefined}
               />
@@ -129,29 +137,32 @@ const jsonLd = {
   }
 
   .guide-cover {
-    aspect-ratio: 1920 / 620;
-    border-radius: 0.75rem;
     margin: 0 0 2rem;
-    overflow: hidden;
   }
 
   .guide-cover img {
+    aspect-ratio: 1920 / 620;
+    border-radius: 0.75rem;
     display: block;
-    height: 100%;
+    height: auto;
     object-fit: cover;
     object-position: center;
     width: 100%;
   }
 
+  .guide-cover.contain img {
+    object-fit: contain;
+  }
+
   .guide-cover.logo {
-    aspect-ratio: auto;
     margin-inline: auto;
     max-width: 320px;
-    overflow: visible;
   }
 
   .guide-cover.logo img {
-    height: auto;
+    aspect-ratio: auto;
+    max-width: 100%;
+    width: auto;
   }
 
   .guide-article h1 {

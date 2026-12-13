@@ -2,58 +2,65 @@ import type { ImageMetadata } from 'astro'
 
 export type PreservationCover = {
   image: ImageMetadata
+  heroImage: ImageMetadata
   fit?: 'cover' | 'contain'
   position?: string
+  heroFit?: 'cover' | 'contain'
+  logo?: boolean
 }
 
 type CoverEntry = {
   file: string
+  heroFile?: string
   fit?: 'cover' | 'contain'
   position?: string
+  heroFit?: 'cover' | 'contain'
+  logo?: boolean
 }
 
 const coverModules = import.meta.glob<ImageMetadata>(
-  '../static/images/preservation/*/*.{png,jpg,jpeg}',
+  '../static/images/preservation/*/*.{png,jpg,jpeg,webp}',
   { eager: true, import: 'default' }
 )
 
 const COVERS: Record<string, CoverEntry> = {
-  'space-crusade': { file: 'space-crusade/space-crusade-1992-cover-1.png' },
+  'space-crusade': { file: 'space-crusade/space-crusade-1992-cover-1.webp' },
   'space-hulk': { file: 'space-hulk/space-hulk-cover-2.png' },
   'hercules-action-game': {
-    file: 'hercules-action-game/hercules-cover-2.jpg'
+    file: 'hercules-action-game/hercules-cover-2.webp'
   },
   'tarzan-action-game': {
-    file: 'tarzan-action-game/tarzan-cover-2.png',
+    file: 'tarzan-action-game/tarzan-cover-2.webp',
     position: 'right center'
   },
   'hp1-sorcerers-stone': {
-    file: 'hp1-sorcerers-stone/harry-potter-1-cover-3.jpg'
+    file: 'hp1-sorcerers-stone/harry-potter-1-cover-3.webp'
   },
   'hp2-chamber-of-secrets': {
-    file: 'hp2-chamber-of-secrets/harry-potter-2-cover-2.png'
+    file: 'hp2-chamber-of-secrets/harry-potter-2-cover-2.webp'
   },
   'hp3-prisoner-of-azkaban': {
-    file: 'hp3-prisoner-of-azkaban/harry-potter-3-cover-2.png'
+    file: 'hp3-prisoner-of-azkaban/harry-potter-3-hero.webp'
   },
   'hp4-goblet-of-fire': {
-    file: 'hp4-goblet-of-fire/harry-potter-4-cover-3.jpg'
+    file: 'hp4-goblet-of-fire/harry-potter-4-cover-3.webp'
   },
   'hp5-order-of-the-phoenix': {
-    file: 'hp5-order-of-the-phoenix/harry-potter-5-cover-3.jpg'
+    file: 'hp5-order-of-the-phoenix/harry-potter-5-cover-3.webp'
   },
   'hp6-half-blood-prince': {
-    file: 'hp6-half-blood-prince/harry-potter-6-cover-2.png'
+    file: 'hp6-half-blood-prince/harry-potter-6-cover-2.webp'
   },
   'hp7-deathly-hallows-part-1': {
-    file: 'hp7-deathly-hallows-part-1/harry-potter-7-part-1-cover-2.png'
+    file: 'hp7-deathly-hallows-part-1/harry-potter-7-part-1-cover-2.webp'
   },
   'hp8-deathly-hallows-part-2': {
-    file: 'hp8-deathly-hallows-part-2/harry-potter-7-part-2-cover-2.jpg'
+    file: 'hp8-deathly-hallows-part-2/harry-potter-7-part-2-cover-2.webp'
   },
   'pes2013-copa-movistar-pack': {
-    file: 'pes2013-copa-movistar-pack/copa-movistar.png',
-    fit: 'contain'
+    file: 'pes2013-copa-movistar-pack/copa-movistar.webp',
+    fit: 'contain',
+    logo: true
   }
 }
 
@@ -62,5 +69,16 @@ export const coverFor = (slug: string): PreservationCover | undefined => {
   const image = cover
     ? coverModules[`../static/images/preservation/${cover.file}`]
     : undefined
-  return image ? { image, fit: cover.fit, position: cover.position } : undefined
+  if (!image) return undefined
+  const heroImage = cover.heroFile
+    ? coverModules[`../static/images/preservation/${cover.heroFile}`] ?? image
+    : image
+  return {
+    image,
+    heroImage,
+    fit: cover.fit,
+    position: cover.position,
+    heroFit: cover.heroFit,
+    logo: cover.logo
+  }
 }
