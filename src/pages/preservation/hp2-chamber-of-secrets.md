@@ -13,7 +13,7 @@ tags: ["Unreal Engine 1","2002"]
 
 ## Source used
 
-**Verified primary source:** [`02_Harry-Potter-and-the-Chamber-of-Secrets_Win_EN_Repack.zip`](https://archive.org/download/harry-potter-pc-preservation-pack/02_Harry-Potter-and-the-Chamber-of-Secrets_Win_EN_Repack.zip) in the [Harry Potter PC Preservation Pack](https://archive.org/details/harry-potter-pc-preservation-pack), SHA-256 `0beaf47be698b08edd74d77ae3d7be8153ee54668fcad28d3b0544f7440ba221` verified against the original distribution.
+**Verified primary source:** [`02_Harry-Potter-and-the-Chamber-of-Secrets_Win_EN_Repack.zip`](https://archive.org/download/harry-potter-pc-preservation-pack/02_Harry-Potter-and-the-Chamber-of-Secrets_Win_EN_Repack.zip) in the [Harry Potter PC Preservation Pack](https://archive.org/details/harry-potter-pc-preservation-pack), SHA-256 <code class="hash-plain">0beaf47be698b08edd74d77ae3d7be8153ee54668fcad28d3b0544f7440ba221</code> verified against the original distribution.
 
 MyAbandonware, MagiPack repack (`/download/mjcs-...`), ZIP
 `Harry-Potter-and-the-Chamber-of-Secrets_Win_EN_Repack.zip`, 295,937,502 bytes.

@@ -14,7 +14,6 @@ const postImageSchema = z.object({
 
 const postFrontmatterSchema = z.object({
   author: z.string().optional(),
-  cover: z.string().optional(),
   description: z.string(),
   image: postImageSchema.optional(),
   pubDate: validDateInput,

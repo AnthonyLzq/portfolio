@@ -13,7 +13,7 @@ Windows 11 26H2, 1920x1080 @ 120 Hz · **Playable: yes, native XInput, no Steam 
 
 ## Source used
 
-**Verified primary source:** [`07_Harry-Potter-and-the-Deathly-Hallows-Part-1_Win_EN-RU_Repack.zip`](https://archive.org/download/harry-potter-pc-preservation-pack/07_Harry-Potter-and-the-Deathly-Hallows-Part-1_Win_EN-RU_Repack.zip) in the [Harry Potter PC Preservation Pack](https://archive.org/details/harry-potter-pc-preservation-pack), SHA-256 `047846c88947c3d750460337bff0e1312396f18477f81fb74be5c9e6e7401f27` verified against the original distribution.
+**Verified primary source:** [`07_Harry-Potter-and-the-Deathly-Hallows-Part-1_Win_EN-RU_Repack.zip`](https://archive.org/download/harry-potter-pc-preservation-pack/07_Harry-Potter-and-the-Deathly-Hallows-Part-1_Win_EN-RU_Repack.zip) in the [Harry Potter PC Preservation Pack](https://archive.org/details/harry-potter-pc-preservation-pack), SHA-256 <code class="hash-plain">047846c88947c3d750460337bff0e1312396f18477f81fb74be5c9e6e7401f27</code> verified against the original distribution.
 
 MyAbandonware, R.G. Catalyst repack (`/download/mjeb-...`, English & Russian), ZIP
 `Harry-Potter-and-the-Deathly-Hallows-Part-1_Win_EN-RU_Repack.zip`,

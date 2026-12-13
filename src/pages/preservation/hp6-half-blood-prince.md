@@ -20,7 +20,7 @@ input translation is needed.
 
 ## Source used
 
-**Verified primary source:** [`06_Harry-Potter-and-the-Half-Blood-Prince_Win_EN-RU_Repack.zip`](https://archive.org/download/harry-potter-pc-preservation-pack/06_Harry-Potter-and-the-Half-Blood-Prince_Win_EN-RU_Repack.zip) in the [Harry Potter PC Preservation Pack](https://archive.org/details/harry-potter-pc-preservation-pack), SHA-256 `e2e9e3ed7837374cf4bddedcfbc55fca20bd81346abe75af381d1d61e8d25c81` verified against the original distribution.
+**Verified primary source:** [`06_Harry-Potter-and-the-Half-Blood-Prince_Win_EN-RU_Repack.zip`](https://archive.org/download/harry-potter-pc-preservation-pack/06_Harry-Potter-and-the-Half-Blood-Prince_Win_EN-RU_Repack.zip) in the [Harry Potter PC Preservation Pack](https://archive.org/details/harry-potter-pc-preservation-pack), SHA-256 <code class="hash-plain">e2e9e3ed7837374cf4bddedcfbc55fca20bd81346abe75af381d1d61e8d25c81</code> verified against the original distribution.
 
 MyAbandonware, R.G. Catalyst repack (`/download/mjdw-...`, English & Russian), ZIP
 `Harry-Potter-and-the-Half-Blood-Prince_Win_EN-RU_Repack.zip`, 1,478,106,265

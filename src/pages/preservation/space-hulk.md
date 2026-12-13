@@ -3,10 +3,6 @@ title: "Space Hulk (PC/DOS, 1993)"
 pubDate: '2026-12-13T15:11:19Z'
 description: "DOS/4GW-era EA strategy game running again on a handheld: the MAIN.exe argument interface decoded, HULK.bat written by hand, DOSBox Staging configs and a Steam wrapper, with the full problem/fix table."
 author: 'AnthonyLzq'
-cover: '/images/preservation/space-hulk/space-hulk-hero.png'
-image:
-  url: 'https://anthonylzq.dev/images/preservation/space-hulk/space-hulk-og.jpg'
-  alt: 'Space Hulk (1993, DOS) cover art'
 layout: '../../layouts/GuideLayout.astro'
 tags: ["DOS/4GW","1993"]
 ---
@@ -16,7 +12,7 @@ tags: ["DOS/4GW","1993"]
 
 ## Source used
 
-**Verified primary source:** [`Space-Hulk_DOS_EN_ISO-Version.zip`](https://www.myabandonware.com/game/space-hulk-20g) from MyAbandonware, SHA-256 `efe4f2f082c510023320b26588ac2484ec1610637e803a8d9efa3d2847de00a2` (32,370,130 bytes), verified against the original distribution on both the Mac and the Ally X copy. The zip holds `Space_Hulk_ISO/Space Hulk.bin` (51,908,640 bytes) + `Space Hulk.cue` (TRACK 01 MODE1/2352). The EN/DE/FR manuals and the missions book ship as PDFs inside the ISO (`ENGLISH/MANUAL.pdf`, `MISSIONS.pdf`, …); no separate scan is needed. Preserved in [`space-hulk-pc-preservation`](https://github.com/AnthonyLzq/space-hulk-pc-preservation) and mirrored on [Archive.org](https://archive.org/details/space-hulk-pc-preservation-pack).
+**Verified primary source:** [`Space-Hulk_DOS_EN_ISO-Version.zip`](https://www.myabandonware.com/game/space-hulk-20g) from MyAbandonware, SHA-256 <code class="hash-plain">efe4f2f082c510023320b26588ac2484ec1610637e803a8d9efa3d2847de00a2</code> (32,370,130 bytes), verified against the original distribution on both the Mac and the Ally X copy. The zip holds `Space_Hulk_ISO/Space Hulk.bin` (51,908,640 bytes) + `Space Hulk.cue` (TRACK 01 MODE1/2352). The EN/DE/FR manuals and the missions book ship as PDFs inside the ISO (`ENGLISH/MANUAL.pdf`, `MISSIONS.pdf`, …); no separate scan is needed. Preserved in [`space-hulk-pc-preservation`](https://github.com/AnthonyLzq/space-hulk-pc-preservation) and mirrored on [Archive.org](https://archive.org/details/space-hulk-pc-preservation-pack-v2).
 
 ## Install (ROG Ally X)
 
@@ -25,7 +21,7 @@ tags: ["DOS/4GW","1993"]
 - `hulk.conf` (see `configs/space-hulk/hulk.conf`): `[webserver]` on (the DOSBox memory API, handy for debugging), `[cpu] cycles = auto`, `[sdl] fullscreen = true`, `aspect = true`, and an `[autoexec]` of `mount c C:\` → `c:` → `cd HULK` → `HULK.bat`.
 - `C:\HULK\HULK.bat`: `MAIN.exe SB C E 220 7 1 5` (see the parameters section).
 - **No CD mount.** The game runs entirely from disk: the CD letter argument is a path prefix, and the full ISO tree already lives at `C:\HULK`. This removes the imgmount/MSCDEX layer completely.
-- Steam: Non-Steam Game shortcut "Space Hulk" → Target `C:\Games\W40K-DOS\HULK-STEAM.exe`, Start In `C:\Games\W40K-DOS` (Steam's picker only accepts `.exe`, hence the compiled wrapper). The wrapper is a WinExe C# program (`configs/space-hulk/HULK-STEAM.cs`, compiled with the OS-bundled `csc.exe`) that launches `dosbox.exe --conf hulk.conf` via ShellExecute and waits on it, so Steam tracks the process cleanly.
+- Steam: Non-Steam Game shortcut "Space Hulk" → Target `C:\Games\W40K-DOS\HULK-STEAM.exe`, Start In `C:\Games\W40K-DOS` (Steam's picker only accepts `.exe`, hence the compiled wrapper). The wrapper is a WinExe C# program (`configs/space-hulk/HULK-STEAM.cs`, compiled with the OS-bundled `csc.exe`: `csc /target:winexe /out:HULK-STEAM.exe HULK-STEAM.cs`; the compiled exe is intentionally not distributed because unsigned executables trip automated malware heuristics) that launches `dosbox.exe --conf hulk.conf` via ShellExecute and waits on it, so Steam tracks the process cleanly.
 - Desktop clipboard helper: `Copiar-Space-Hulk.bat` (copies the wrapper path for pasting into Steam).
 
 ## MAIN.exe parameters (the game's own interface)
@@ -63,4 +59,4 @@ Steam appid `-1556919670` (uint32 `2738047626`) in `userdata\183995317\config\gr
 
 ## Status
 
-Playable: yes — owner-verified boot into the game through the desktop shortcut. Launch chain: `HULK-STEAM.exe → dosbox --conf hulk.conf → HULK.bat → MAIN.exe SB C E 220 7 1 5`, no CD mount. Protection: no manual check observed in the tested flow; the 1993 release's manual-based protection, if this distribution carries it, was not reached. Steam art wired for appid 2738047626. Public preservation layer (repo/portfolio/mirrors) in progress with the portfolio agent; the Archive.org item is pending the owner's explicit order.
+Playable: yes — owner-verified boot into the game through the desktop shortcut. Launch chain: `HULK-STEAM.exe → dosbox --conf hulk.conf → HULK.bat → MAIN.exe SB C E 220 7 1 5`, no CD mount. Protection: no manual check observed in the tested flow; the 1993 release's manual-based protection, if this distribution carries it, was not reached. Steam art wired for appid 2738047626. Public preservation layer live: Archive.org item [space-hulk-pc-preservation-pack](https://archive.org/details/space-hulk-pc-preservation-pack-v2) (md5-verified), GitHub repo space-hulk-pc-preservation, portfolio card space-hulk.

@@ -4,6 +4,7 @@ import { SEO } from 'astro-seo'
 import Header from '../components/Header.astro'
 import { postFrontmatterSchema } from '../schemas/postFrontmatter'
 import { SITE } from '../site'
+import { coverFor } from '../utils/preservationCovers'
 import profilePhoto from '../static/images/profile.png'
 
 export interface Props {
@@ -15,7 +16,11 @@ const title = `${frontmatter.title} | ${SITE.name}`
 const description = frontmatter.description
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href
 const defaultImage = new URL(profilePhoto.src, SITE.url).href
-const image = frontmatter.image?.url ?? defaultImage
+const slug = Astro.url.pathname.split('/').filter(Boolean).pop() ?? ''
+const cover = coverFor(slug)
+const image =
+  frontmatter.image?.url ??
+  (cover ? new URL(cover.image.src, SITE.url).href : defaultImage)
 const imageAlt = frontmatter.image?.alt ?? title
 const publishedTime = new Date(frontmatter.pubDate).toISOString()
 const author = frontmatter.author ?? SITE.author
@@ -71,9 +76,17 @@ const author = frontmatter.author ?? SITE.author
     <main>
       <article class='guide-article'>
         {
-          frontmatter.cover && (
-            <figure class='guide-cover'>
-              <img src={frontmatter.cover} alt={frontmatter.title} />
+          cover && (
+            <figure class:list={['guide-cover', { logo: cover.fit === 'contain' }]}>
+              <img
+                src={cover.image.src}
+                alt={frontmatter.title}
+                width={cover.image.width}
+                height={cover.image.height}
+                style={cover.position
+                  ? `object-position: ${cover.position}`
+                  : undefined}
+              />
             </figure>
           )
         }
@@ -99,14 +112,29 @@ const author = frontmatter.author ?? SITE.author
   }
 
   .guide-cover {
+    aspect-ratio: 1920 / 620;
+    border-radius: 0.75rem;
     margin: 0 0 2rem;
+    overflow: hidden;
   }
 
   .guide-cover img {
-    border-radius: 0.75rem;
     display: block;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     width: 100%;
+  }
+
+  .guide-cover.logo {
+    aspect-ratio: auto;
+    margin-inline: auto;
+    max-width: 320px;
+    overflow: visible;
+  }
+
+  .guide-cover.logo img {
+    height: auto;
   }
 
   .guide-article h1 {
@@ -167,6 +195,14 @@ const author = frontmatter.author ?? SITE.author
     overflow-wrap: anywhere;
   }
 
+  .guide-article code {
+    overflow-wrap: anywhere;
+  }
+
+  .guide-article code.hash-plain {
+    word-break: break-all;
+  }
+
   .guide-article details.hash {
     display: inline;
   }
@@ -179,6 +215,20 @@ const author = frontmatter.author ?? SITE.author
 
   .guide-article details.hash summary::-webkit-details-marker {
     display: none;
+  }
+
+  .guide-article details.hash summary::after {
+    color: #6b21a8;
+    content: ' ▾';
+    font-size: 0.8em;
+  }
+
+  .guide-article details.hash[open] summary::after {
+    content: ' ▴';
+  }
+
+  .guide-article details.hash summary:hover code {
+    text-decoration: underline;
   }
 
   .guide-article details.hash .hash-full {
@@ -204,7 +254,9 @@ const author = frontmatter.author ?? SITE.author
     background: #f6f8fa;
     border: 1px solid #d0d7de;
     border-radius: 6px;
+    line-height: 1.5;
     overflow-x: auto;
+    padding: 0.5rem 0.75rem;
   }
 
   .guide-article ul,

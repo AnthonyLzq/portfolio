@@ -1,7 +1,7 @@
 ---
-import type { ImageMetadata } from 'astro'
 import BlogEntry from './BlogEntry.astro'
 import Layout from '../layouts/Layout.astro'
+import { coverFor } from '../utils/preservationCovers'
 
 type GuideFrontmatter = {
   title: string
@@ -15,68 +15,6 @@ type Guide = {
   frontmatter: GuideFrontmatter
   url: string
   slug: string
-}
-
-type Cover = {
-  file: string
-  fit?: 'cover' | 'contain'
-  position?: string
-}
-
-const coverModules = import.meta.glob<ImageMetadata>(
-  '../static/images/preservation/*/*.{png,jpg,jpeg}',
-  { eager: true, import: 'default' }
-)
-
-const COVERS: Record<string, Cover> = {
-  'space-crusade': { file: 'space-crusade/space-crusade-1992-cover-1.png' },
-  'space-hulk': { file: 'space-hulk/space-hulk-cover-2.png' },
-  'hercules-action-game': {
-    file: 'hercules-action-game/hercules-cover-2.jpg'
-  },
-  'tarzan-action-game': {
-    file: 'tarzan-action-game/tarzan-cover-2.png',
-    position: 'right center'
-  },
-  'hp1-sorcerers-stone': {
-    file: 'hp1-sorcerers-stone/harry-potter-1-cover-3.jpg'
-  },
-  'hp2-chamber-of-secrets': {
-    file: 'hp2-chamber-of-secrets/harry-potter-2-cover-2.png'
-  },
-  'hp3-prisoner-of-azkaban': {
-    file: 'hp3-prisoner-of-azkaban/harry-potter-3-cover-2.png'
-  },
-  'hp4-goblet-of-fire': {
-    file: 'hp4-goblet-of-fire/harry-potter-4-cover-3.jpg'
-  },
-  'hp5-order-of-the-phoenix': {
-    file: 'hp5-order-of-the-phoenix/harry-potter-5-cover-3.jpg'
-  },
-  'hp6-half-blood-prince': {
-    file: 'hp6-half-blood-prince/harry-potter-6-cover-2.png'
-  },
-  'hp7-deathly-hallows-part-1': {
-    file: 'hp7-deathly-hallows-part-1/harry-potter-7-part-1-cover-2.png'
-  },
-  'hp8-deathly-hallows-part-2': {
-    file: 'hp8-deathly-hallows-part-2/harry-potter-7-part-2-cover-2.jpg'
-  },
-  'pes2013-copa-movistar-pack': {
-    file: 'pes2013-copa-movistar-pack/copa-movistar.png',
-    fit: 'contain'
-  }
-}
-
-const coverFor = (slug: string) => {
-  const cover = COVERS[slug]
-  return cover
-    ? {
-        src: coverModules[`../static/images/preservation/${cover.file}`]?.src,
-        fit: cover.fit,
-        position: cover.position
-      }
-    : undefined
 }
 
 const guides = await Promise.all(
@@ -116,7 +54,7 @@ const SERIES = [
           label: 'space-hulk-pc-preservation'
         },
         mirror: {
-          href: 'https://archive.org/details/space-hulk-pc-preservation-pack',
+          href: 'https://archive.org/details/space-hulk-pc-preservation-pack-v2',
           label: 'Archive.org'
         }
       }
@@ -259,7 +197,7 @@ const slugify = (value: string) =>
                 tags={guide.frontmatter.tags}
                 url={guide.url}
                 headingLevel='h3'
-                image={guide.cover?.src}
+                image={guide.cover?.image.src}
                 imageFit={guide.cover?.fit}
                 imagePosition={guide.cover?.position}
               />
