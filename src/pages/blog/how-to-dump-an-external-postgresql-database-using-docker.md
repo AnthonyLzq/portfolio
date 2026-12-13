@@ -3,9 +3,9 @@ title: 'How to dump an external PostgreSQL db using Docker'
 pubDate: 2023-03-17
 description: 'Brief explanation of how to dump an external PostgreSQL database using Docker'
 author: 'AnthonyLzq'
-# image:
-#   url: 'https://miro.medium.com/max/4800/1*3Xpa877YwMG7Qsqio3KSfQ.webp'
-#   alt: 'Deploying a Node.js App to OCI'
+image:
+  url: 'https://anthonylzq.dev/og/how-to-dump-an-external-postgresql-database-using-docker.jpg'
+  alt: 'How to dump an external PostgreSQL db using Docker'
 layout: ../../layouts/PostLayout.astro
 tags: ['PostgreSQL', 'Docker', 'docker-compose']
 ---

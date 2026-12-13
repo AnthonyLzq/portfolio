@@ -10,6 +10,8 @@ export type Props = {
   image?: string
   imageFit?: 'cover' | 'contain'
   imagePosition?: string
+  imageTransitionName?: string
+  titleTransitionName?: string
 }
 
 const {
@@ -22,7 +24,9 @@ const {
   headingLevel = 'h1',
   image,
   imageFit = 'cover',
-  imagePosition = 'center'
+  imagePosition = 'center',
+  imageTransitionName,
+  titleTransitionName
 } = Astro.props
 ---
 
@@ -35,14 +39,32 @@ const {
             src={image}
             alt={title}
             loading='lazy'
-            style={`object-fit: ${imageFit}; object-position: ${imagePosition}`}
+            style={`object-fit: ${imageFit}; object-position: ${imagePosition}${imageTransitionName ? `; view-transition-name: ${imageTransitionName}` : ''}`}
           />
         </div>
       )
     }
-    {headingLevel === 'h1' && <h1>{title}</h1>}
-    {headingLevel === 'h2' && <h2>{title}</h2>}
-    {headingLevel === 'h3' && <h3>{title}</h3>}
+    {
+      headingLevel === 'h1' && (
+        <h1 style={titleTransitionName ? `view-transition-name: ${titleTransitionName}` : undefined}>
+          {title}
+        </h1>
+      )
+    }
+    {
+      headingLevel === 'h2' && (
+        <h2 style={titleTransitionName ? `view-transition-name: ${titleTransitionName}` : undefined}>
+          {title}
+        </h2>
+      )
+    }
+    {
+      headingLevel === 'h3' && (
+        <h3 style={titleTransitionName ? `view-transition-name: ${titleTransitionName}` : undefined}>
+          {title}
+        </h3>
+      )
+    }
     <p>{description}</p>
     <div>
       <span>

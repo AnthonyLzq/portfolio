@@ -200,6 +200,7 @@ const slugify = (value: string) =>
                 image={guide.cover?.image.src}
                 imageFit={guide.cover?.fit}
                 imagePosition={guide.cover?.position}
+                imageTransitionName={guide.cover ? `cover-${guide.slug}` : undefined}
               />
             ))}
           </div>

@@ -3,6 +3,9 @@ title: 'Simba.js, the easiest way to start your TS APIs'
 pubDate: 2023-08-07
 description: 'A presentation of my library/framework to build TypeScript APIs'
 author: 'AnthonyLzq'
+image:
+  url: 'https://anthonylzq.dev/og/simba-js-the-easiest-way-to-start-your-ts-apis.jpg'
+  alt: 'Simba.js, the easiest way to start your TS APIs'
 layout: ../../layouts/PostLayout.astro
 tags: ["TypeScript", "Node.js", "API", "Express", "Fastify", "GraphQL", "Prisma"]
 ---

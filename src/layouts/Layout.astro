@@ -20,7 +20,10 @@ const {
   imageAlt = SITE.title,
   type = 'website'
 } = Astro.props
-const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href
+const canonicalPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`
+const canonicalUrl = new URL(canonicalPath, SITE.url).href
 const defaultImage = new URL(profilePhoto.src, SITE.url).href
 const socialImage = image ?? defaultImage
 ---
@@ -72,6 +75,16 @@ const socialImage = image ?? defaultImage
       <slot />
     </main>
     <style is:global>
+  @view-transition {
+    navigation: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
+  }
+
       :root {
         --accent: 124, 58, 237;
         --accent-gradient: linear-gradient(

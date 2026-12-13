@@ -14,7 +14,10 @@ export interface Props {
 const frontmatter = postFrontmatterSchema.parse(Astro.props.frontmatter)
 const title = `${frontmatter.title} | ${SITE.name}`
 const description = frontmatter.description
-const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href
+const canonicalPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`
+const canonicalUrl = new URL(canonicalPath, SITE.url).href
 const defaultImage = new URL(profilePhoto.src, SITE.url).href
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop() ?? ''
 const cover = coverFor(slug)
@@ -108,9 +111,7 @@ const jsonLd = {
                 alt={frontmatter.title}
                 width={cover.heroImage.width}
                 height={cover.heroImage.height}
-                style={cover.position && cover.heroFit !== 'contain'
-                  ? `object-position: ${cover.position}`
-                  : undefined}
+                style={`view-transition-name: cover-${slug};${cover.position && cover.heroFit !== 'contain' ? ` object-position: ${cover.position}` : ''}`}
               />
             </figure>
           )
@@ -134,6 +135,16 @@ const jsonLd = {
     min-width: 0;
     width: 800px;
     box-sizing: border-box;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
   }
 
   .guide-cover {
@@ -279,12 +290,11 @@ const jsonLd = {
   }
 
   .guide-article pre {
-    background: #f6f8fa;
+    background-color: #f6f8fa !important;
     border: 1px solid #d0d7de;
     border-radius: 6px;
     line-height: 1.5;
-    overflow-x: auto;
-    padding: 0.5rem 0.75rem;
+    padding: 0.8rem;
   }
 
   .guide-article ul,

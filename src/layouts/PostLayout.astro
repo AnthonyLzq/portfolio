@@ -13,12 +13,19 @@ export interface Props {
 const frontmatter = postFrontmatterSchema.parse(Astro.props.frontmatter)
 const title = `${frontmatter.title} | ${SITE.name}`
 const description = frontmatter.description
-const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href
+const canonicalPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`
+const canonicalUrl = new URL(canonicalPath, SITE.url).href
 const defaultImage = new URL(profilePhoto.src, SITE.url).href
 const image = frontmatter.image?.url ?? defaultImage
 const imageAlt = frontmatter.image?.alt ?? title
 const publishedTime = new Date(frontmatter.pubDate).toISOString()
 const author = frontmatter.author ?? SITE.author
+const slug = (Astro.url.pathname.split('/').filter(Boolean).pop() ?? '').replace(
+  /[^a-zA-Z0-9_-]+/g,
+  '-'
+)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -82,11 +89,15 @@ const jsonLd = {
       is:inline
       set:html={JSON.stringify(jsonLd)}
     />
+    <style
+      is:global
+      set:html={`.post-article > h1:first-child { view-transition-name: post-title-${slug}; }`}
+    />
   </head>
   <body>
     <Header />
     <main>
-      <article>
+      <article class='post-article'>
         <slot />
       </article>
     </main>
@@ -94,6 +105,16 @@ const jsonLd = {
 </html>
 
 <style is:global>
+  @view-transition {
+    navigation: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
+  }
+
   article img {
     height: auto;
     max-width: 100%;
@@ -103,6 +124,8 @@ const jsonLd = {
     background-color: #f6f8fa !important;
     border: 1px solid #d0d7de;
     border-radius: 6px;
+    line-height: 1.5;
+    padding: 0.8rem;
   }
 </style>
 

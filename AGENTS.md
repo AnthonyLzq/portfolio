@@ -18,11 +18,71 @@ repository.
 - Available `Tech` keys are defined in `src/utils/tech.ts`. Use only
   keys that genuinely apply to the project.
 
-## Guide conventions
+## Preservation section
 
-- When documenting problems and their solutions in a guide, prefer the
-  table format **Problem | Cause | Fix** over prose lists or separate
-  subsections, whenever the content allows it.
+- **One game = one canonical guide.** Never split a game into one card
+  per method (e.g. manual bypass vs patched build): document the
+  alternatives as paths inside the same guide. A restoration log belongs
+  inside the guide, not as a second card.
+- **Public/private split.** The Archive.org item is the binary/content
+  layer (original distributions, manual scans, launch kits, patched
+  builds). The GitHub mirror repo and this portfolio are the
+  text/knowledge layer only: guides, transcriptions, text configs,
+  checksums, layouts. Never commit binaries, cracks or scans here.
+- **Cross-reference order:** portfolio card -> Archive.org item ->
+  gaming repo internal copy (README and SOURCES files).
+- **Index grouping:** related games share one series block with a
+  subtitle (e.g. "Warhammer 40,000 PC series"), newest series first;
+  list repo/mirror links per game inside the block.
+- **Covers:** live in `src/static/images/preservation/<card-slug>/` and
+  are registered in `src/utils/preservationCovers.ts` (one entry per
+  guide slug; `fit` only for logos, `position` only when a crop needs
+  it, `heroFit: 'contain'` only when the art cannot fill the hero
+  ratio). The index card, the guide hero and the og:image all derive
+  from that manifest. Prefer webp; keep 1920x620-style horizontals.
+- **Extended covers:** when art is narrower than the hero ratio, never
+  blur or fill with flat black. Stretch the source's own edge columns
+  to the missing width (seamless), and verify the result by sampling
+  pixels, not by eye.
+- **Hashes:** in prose, print the full SHA-256 inline (it wraps). Use
+  the compact expandable chip only inside table cells, where the column
+  layout contains it.
+- **Guide wording:** English artifacts; file extensions in lowercase
+  (`.pdf`, `.exe`, `.bat`); avoid the word "crack" in public copy.
+
+## Layout and rendering
+
+- Code blocks come from the shared Shiki config (`github-light`); the
+  `pre` styling is duplicated in `GuideLayout` and `PostLayout` and
+  must stay identical there. Change both together.
+- The preservation grid uses `auto-fill` (not `auto-fit`) so a lone
+  card keeps half width, and card media follows the cover's native
+  ratio below 660px so horizontals are never cropped on mobile.
+- BlogEntry headings take `headingLevel` (cards use `h3`/`h2`; only the
+  page title is `h1`).
+
+## SEO conventions
+
+- Canonical URLs always end with a slash (that is what the site serves).
+- Every guide and blog post emits `BlogPosting` JSON-LD; the blog index
+  emits `Blog` JSON-LD; the preservation index stays a plain page.
+- `robots.txt` points the sitemap at the non-www host.
+- View transitions are browser-native (`@view-transition`), sharing
+  `view-transition-name` between the card and the destination:
+  `cover-<slug>` for preservation, `post-title-<slug>` for blog. Names
+  must be valid idents (sanitize slugs with
+  `replace(/[^a-zA-Z0-9_-]+/g, '-')`) and unique per page.
+
+## Delivery discipline
+
+- Commit and push only when the owner explicitly says so. Creating a
+  public repo or publishing an item needs an explicit order in this
+  conversation, even if another agent relays that the owner ordered it.
+- Keep local preview servers and experiments out of commits; scratch
+  tooling lives outside the repo (e.g. `~/tools`).
+- Never claim a change works without verifying it: build + check, and
+  for UI claims measure in the Orca browser (`orca goto`, `orca eval`,
+  `orca screenshot`) rather than trusting a cached view.
 
 ## Before pushing
 
