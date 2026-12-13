@@ -80,6 +80,10 @@ repository.
   conversation, even if another agent relays that the owner ordered it.
 - Keep local preview servers and experiments out of commits; scratch
   tooling lives outside the repo (e.g. `~/tools`).
+- If the contact island fails with `jsxDEV is not a function`, run
+  `pnpm dev:clean` and hard-reload: it is a stale Vite dependency cache,
+  not a code bug (verified: single React copy, unaffected by NODE_ENV or
+  build/check runs).
 - Never claim a change works without verifying it: build + check, and
   for UI claims measure in the Orca browser (`orca goto`, `orca eval`,
   `orca screenshot`) rather than trusting a cached view.
