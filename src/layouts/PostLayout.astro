@@ -19,6 +19,18 @@ const image = frontmatter.image?.url ?? defaultImage
 const imageAlt = frontmatter.image?.alt ?? title
 const publishedTime = new Date(frontmatter.pubDate).toISOString()
 const author = frontmatter.author ?? SITE.author
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: frontmatter.title,
+  description,
+  datePublished: publishedTime,
+  author: { '@type': 'Person', name: author },
+  image,
+  url: canonicalUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
+}
 ---
 
 <html lang='en'>
@@ -64,6 +76,11 @@ const author = frontmatter.author ?? SITE.author
       extend={{
         link: [{ rel: 'icon', href: '/favicon.ico' }]
       }}
+    />
+    <script
+      type='application/ld+json'
+      is:inline
+      set:html={JSON.stringify(jsonLd)}
     />
   </head>
   <body>
