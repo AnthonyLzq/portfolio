@@ -24,6 +24,10 @@ const coverModules = import.meta.glob<ImageMetadata>(
 )
 
 const COVERS: Record<string, CoverEntry> = {
+  'bionicle-the-game': {
+    file: 'bionicle-the-game/bionicle-the-game-cover-horizontal.webp',
+    heroFile: 'bionicle-the-game/bionicle-the-game-hero.webp'
+  },
   'bionicle-lomn': {
     file: 'bionicle-lomn/bionicle-lomn-cover-horizontal.webp'
   },
