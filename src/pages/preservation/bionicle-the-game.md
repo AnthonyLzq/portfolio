@@ -53,7 +53,7 @@ The game supports any DirectX 9 (Direct Input) controller, dual analog recommend
 
 ## Steam
 
-Shortcut "BIONICLE: The Game" (appid `3549091081`), created in `shortcuts.vdf` with Steam closed. Steam Input layout (keyboard/mouse based on the manual; [configset_bionicle_the_game_allyx.vdf](/steam-layouts/configset_bionicle_the_game_allyx.vdf)):
+Shortcut "BIONICLE: The Game" (appid `3549091081`), created in `shortcuts.vdf` with Steam closed. Steam Input layout (keyboard/mouse based on the manual; [configset_bionicle_the_game_allyx.vdf](/steam-layouts/configset_bionicle_the_game_allyx.vdf), published by the owner as workshop `3856892820`):
 
 | Ally control | Key |
 | --- | --- |
