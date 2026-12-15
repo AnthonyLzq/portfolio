@@ -20,7 +20,7 @@ Two ISO version ZIPs from the same MyAbandonware page ([oni-c5c](https://www.mya
 
 The Spanish keeper installed on the Ally X for playing: `Oni_Win_EN-ES-IT_ISO-Version.zip` — 648,115,035 bytes, SHA-256 `5a9eb03c371f7c10ac80ee71efff6dbd91faa575d5066cc53c582b89d47ae0e0` → `Oni (Scandinavia) (En,Es,It) (Rerelease).iso` (655,083,520 bytes; Tarantula Studios re-release v1.00.000, classic InstallShield 5 with a Spanish/English/Italian language dialog; the Spanish localization is packed in `Spanish.rtp`).
 
-The same page also hosts the Anniversary Edition mod (21 MB) and a 712 KB extra file. Preserved in [`oni-pc-preservation`](https://github.com/AnthonyLzq/oni-pc-preservation); the Archive.org item is being published.
+The same page also hosts the Anniversary Edition mod (21 MB) and a 712 KB extra file. Preserved in [`oni-pc-preservation`](https://github.com/AnthonyLzq/oni-pc-preservation) and mirrored on [Archive.org](https://archive.org/details/oni-pc-preservation-pack).
 
 ## Install (ROG Ally X)
 
@@ -102,4 +102,4 @@ Both discs ship the game manual (the English v1.0 disc is Bungie's custom instal
 
 ## Status
 
-Spanish keeper installed at `C:\Games\Oni\` with the AE applied; owner-verified running in Spanish (`C:\Games\Oni\AE\Oni.exe`). Steam shortcut points at the AE exe with no launch options. Steam grid art and the Input layout are wired. Public layer: this portfolio card is live; the Archive.org item (oni-pc-preservation-pack) and the GitHub mirror oni-pc-preservation are in progress.
+Spanish keeper installed at `C:\Games\Oni\` with the AE applied; owner-verified running in Spanish (`C:\Games\Oni\AE\Oni.exe`). Steam shortcut points at the AE exe with no launch options. Steam grid art and the Input layout are wired. Public layer live: this portfolio card, the Archive.org item (oni-pc-preservation-pack, md5-verified) and the GitHub mirror oni-pc-preservation.
