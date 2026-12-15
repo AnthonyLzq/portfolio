@@ -24,6 +24,9 @@ const coverModules = import.meta.glob<ImageMetadata>(
 )
 
 const COVERS: Record<string, CoverEntry> = {
+  'bionicle-lomn': {
+    file: 'bionicle-lomn/bionicle-lomn-cover-horizontal.webp'
+  },
   'oni': {
     file: 'oni/oni-2001-cover-horizontal.webp',
     heroFile: 'oni/oni-2001-hero.webp'

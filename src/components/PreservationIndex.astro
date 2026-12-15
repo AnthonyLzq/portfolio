@@ -29,6 +29,22 @@ const guides = await Promise.all(
 
 const SERIES = [
   {
+    short: 'BIONICLE',
+    title: 'BIONICLE: The Legend of Mata Nui (2001, Windows)',
+    description:
+      'The cancelled 2001 LEGO action game and its preserved builds, playable again through the community-patched LOMN project.',
+    repo: {
+      href: 'https://github.com/AnthonyLzq/bionicle-lomn-pc-preservation',
+      label: 'bionicle-lomn-pc-preservation'
+    },
+    mirror: {
+      href: 'https://archive.org/details/bionicle-lomn-pc-preservation-pack',
+      label: 'Archive.org'
+    },
+    games: [],
+    match: (slug: string) => slug.startsWith('bionicle')
+  },
+  {
     short: 'Oni',
     title: 'Oni (2001, Windows)',
     description:
