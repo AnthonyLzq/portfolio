@@ -29,6 +29,19 @@ const guides = await Promise.all(
 
 const SERIES = [
   {
+    short: 'Oni',
+    title: 'Oni (2001, Windows)',
+    description:
+      "Bungie West's 2001 third-person action game, running again on handhelds through the Anniversary Edition mod.",
+    repo: {
+      href: 'https://github.com/AnthonyLzq/oni-pc-preservation',
+      label: 'oni-pc-preservation'
+    },
+    mirror: null,
+    games: [],
+    match: (slug: string) => slug.startsWith('oni')
+  },
+  {
     short: 'Claw',
     title: 'Claw (1997, Windows)',
     description:

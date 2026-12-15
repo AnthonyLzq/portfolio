@@ -24,6 +24,10 @@ const coverModules = import.meta.glob<ImageMetadata>(
 )
 
 const COVERS: Record<string, CoverEntry> = {
+  'oni': {
+    file: 'oni/oni-2001-cover-horizontal.webp',
+    heroFile: 'oni/oni-2001-hero.webp'
+  },
   'claw': {
     file: 'claw/claw-1997-cover-horizontal.webp',
     heroFile: 'claw/claw-1997-hero.webp'
