@@ -67,6 +67,8 @@ Shortcut "BIONICLE: The Game" (appid `3549091081`), created in `shortcuts.vdf` w
 | View | ESC (pause) |
 | Right stick | Mouse |
 
+![Steam Input layout for BIONICLE: The Game](/layouts/bionicle-the-game.png)
+
 ## Problems and fixes
 
 | Problem | Cause | Fix |
