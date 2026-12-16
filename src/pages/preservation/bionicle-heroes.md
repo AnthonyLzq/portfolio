@@ -82,6 +82,7 @@ Library art (`configs/bionicle-heroes/steam-input/grid/3743943744*.png`) install
 | Game closes instantly when launched by a scheduled task | no working directory set, the exe cannot find `bionicle.dat` | set StartDir (Steam) or `cd /d` first (a launcher .cmd) |
 | Retail asks for the disc / SecuROM errors | SafeDisc-era DRM on the retail CD | use the No DRM image (this install) |
 | `Change Toa` / `Canister HUD` buttons do not register | the layout tokens (`KEYPAD_0`, `RIGHT_CONTROL`) are inferred from Steam's localization | remap those actions in the game's Options if needed |
+| Antivirus doubt about `Bionicle.exe` | VirusTotal: 2/68 (Rising `Malware.Undefined!8.C (CLOUD)`, SecureAge `Malicious`), generic heuristic labels; 66 vendors clean | false-positive profile of a 2006 exe; the file is not redistributed here (the item is docs-only) |
 
 ## Status
 
