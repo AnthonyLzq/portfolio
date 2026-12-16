@@ -86,6 +86,8 @@ Spanish primary: the EU ROM carries Español in its language select (verified on
 ## Preservation links
 
 - Archive item: <https://archive.org/details/bionicle-qftt-gba-preservation-pack> (live 2026-12-16 — EU + USA dumps, notes, config + README, this guide, CHECKSUMS.txt; every file verified md5 server == local).
+- Portfolio card: <https://www.anthonylzq.dev/preservation/bionicle-quest-for-the-toa/> (BIONICLE series, 2001-2006).
+- Public mirror: <https://github.com/AnthonyLzq/bionicle-quest-for-the-toa-gba-preservation> (this guide, configs, grid art, CHECKSUMS, LICENSE).
 - Feature doc: `odd/tasks/bionicle-quest-for-the-toa-gba-preservation.md`.
 - Configs: `configs/bionicle-qftt/mgba-config.ini` + `configs/bionicle-qftt/steam-input/grid/` (Steam grid art built from the owner's covers).
 
