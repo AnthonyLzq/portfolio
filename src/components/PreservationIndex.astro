@@ -30,12 +30,23 @@ const guides = await Promise.all(
 const SERIES = [
   {
     short: 'BIONICLE',
-    title: 'BIONICLE PC series (2001-2003)',
+    title: 'BIONICLE series (2001-2006)',
     description:
-      'The cancelled The Legend of Mata Nui (2001) and The Game (2003), preserved and playable again on handhelds.',
+      'The cancelled The Legend of Mata Nui (2001), Quest for the Toa (GBA), The Game (2003) and Heroes (2006), preserved and playable again on handhelds.',
     repo: null,
     mirror: null,
     games: [
+      {
+        label: 'Quest for the Toa (2001, GBA)',
+        repo: {
+          href: 'https://github.com/AnthonyLzq/bionicle-quest-for-the-toa-gba-preservation',
+          label: 'bionicle-quest-for-the-toa-gba-preservation'
+        },
+        mirror: {
+          href: 'https://archive.org/details/bionicle-qftt-gba-preservation-pack',
+          label: 'Archive.org'
+        }
+      },
       {
         label: 'The Legend of Mata Nui (2001)',
         repo: {
