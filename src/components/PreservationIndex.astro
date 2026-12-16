@@ -33,6 +33,12 @@ const SERIES = [
     title: 'BIONICLE series (2001-2006)',
     description:
       'The cancelled The Legend of Mata Nui (2001), Quest for the Toa (GBA), The Game (2003) and Heroes (2006), preserved and playable again on handhelds.',
+    order: [
+      'bionicle-quest-for-the-toa',
+      'bionicle-lomn',
+      'bionicle-the-game',
+      'bionicle-heroes'
+    ],
     repo: null,
     mirror: null,
     games: [
@@ -200,7 +206,17 @@ const SERIES = [
   ...series,
   guides: guides
     .filter(guide => series.match(guide.slug))
-    .sort((a, b) => a.slug.localeCompare(b.slug))
+    .sort((a, b) => {
+      const order = 'order' in series ? series.order : undefined
+      if (order) {
+        const ia = order.indexOf(a.slug)
+        const ib = order.indexOf(b.slug)
+        if (ia !== -1 || ib !== -1) {
+          return (ia === -1 ? order.length : ia) - (ib === -1 ? order.length : ib)
+        }
+      }
+      return a.slug.localeCompare(b.slug)
+    })
     .map(guide => ({ ...guide, cover: coverFor(guide.slug) }))
 }))
 
