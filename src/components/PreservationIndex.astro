@@ -29,6 +29,19 @@ const guides = await Promise.all(
 
 const SERIES = [
   {
+    short: 'Crazy Taxi',
+    title: 'Crazy Taxi (1999-2002)',
+    description:
+      "Sega's arcade driving classic, ported to Windows in 2002 and playable again on handhelds.",
+    repo: {
+      href: 'https://github.com/AnthonyLzq/crazy-taxi-pc-preservation',
+      label: 'crazy-taxi-pc-preservation'
+    },
+    mirror: null,
+    games: [],
+    match: (slug: string) => slug.startsWith('crazy-taxi')
+  },
+  {
     short: 'Madagascar',
     title: 'Madagascar (2005, Windows)',
     description:

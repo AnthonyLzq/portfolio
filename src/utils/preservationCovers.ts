@@ -24,6 +24,9 @@ const coverModules = import.meta.glob<ImageMetadata>(
 )
 
 const COVERS: Record<string, CoverEntry> = {
+  'crazy-taxi': {
+    file: 'crazy-taxi/crazy-taxi-cover-2.webp'
+  },
   'madagascar': {
     file: 'madagascar/madagascar-cover-1.webp'
   },
