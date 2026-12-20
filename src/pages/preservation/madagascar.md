@@ -18,7 +18,7 @@ Madagascar is the 2005 third-person action-platformer adaptation of the DreamWor
 
 The working exe comes from the Spanish repack on Internet Archive, item `madagascar-the-game-pc-2005-espanol-castellano`: `Madagascar - The Game - PC (2005) - (Español Castellano).zip`, 393,184,670 bytes, SHA-256 `c3ebd7bf746539b821662107402bfca89d3771b21f3466e34661465e91dedcfa`. It holds the repacker's launcher `Madagascar by Krimsty.exe` (5,013,504 bytes, SHA-256 `cb8b7d9fdf6dd29389945db70abfea4352489e6751a6641bb989df39f1ce2a2c`; the game's `Launcher.exe` v1.0.0.1, Beenox, renamed) and an already-installed `Game\` tree. That `Game\` tree is a rip (missing `BGM\01..06.krn`, downsampled `Images\SP`) and was not used; only its `Game.exe` was.
 
-Preserved in [`madagascar-pc-preservation`](https://github.com/AnthonyLzq/madagascar-pc-preservation); the Archive.org item is being published.
+Preserved in [`madagascar-pc-preservation`](https://github.com/AnthonyLzq/madagascar-pc-preservation) and mirrored on [Archive.org](https://archive.org/details/madagascar-pc-preservation-pack).
 
 ## Install
 
@@ -126,4 +126,4 @@ The CD carries the Spanish readme (`Docs\Readme\ESP\Readme.htm`), the license an
 
 ## Status
 
-Installed at `C:\Games\Madagascar\Game\` (92 files, 737.9 MB) and playable on the Ally X (owner-confirmed: "Funciona joya"). Steam shortcut, grid art and the published Steam Input layout (workshop 3859884877) are wired. Public layer: this portfolio card and the GitHub mirror madagascar-pc-preservation are live; the Archive.org item (madagascar-pc-preservation-pack) is pending the owner's order.
+Installed at `C:\Games\Madagascar\Game\` (92 files, 737.9 MB) and playable on the Ally X (owner-confirmed: "Funciona joya"). Steam shortcut, grid art and the published Steam Input layout (workshop 3859884877) are wired. Public layer live: this portfolio card, the Archive.org item (madagascar-pc-preservation-pack, md5-verified) and the GitHub mirror madagascar-pc-preservation.
