@@ -5,6 +5,7 @@ import ProjectItem, {
 import Layout from '../layouts/Layout.astro'
 import acecomLogo from '../static/images/acecom-logo.svg'
 import extendImagesLogo from '../static/images/extend-images-logo.png'
+import uniLogo from '../static/images/uni-logo-transparente-granate.png'
 import { tech } from '../utils'
 
 const projects: ProjectItemProps[] = [
@@ -90,6 +91,29 @@ const projects: ProjectItemProps[] = [
     objectFit: 'contain',
     boxSizing: 'border-box',
     paddingTop: '1.25rem'
+  },
+  {
+    title: 'Thesis Project III',
+    description: 'Face-recognition doorbell system with MQTT communication',
+    role: 'Thesis project',
+    status: 'Live presentation',
+    highlights: [
+      'Web version of the 22-slide thesis defence: per-stage latency, recognition evaluation and a 2023 vs 2026 comparison.',
+      'Built with Remix and Swiper, 16:9 slides that print one per page.'
+    ],
+    image: uniLogo.src,
+    url: 'https://thesis3.anthonylzq.dev',
+    links: [
+      {
+        href: 'https://thesis3.anthonylzq.dev',
+        label: 'Open presentation',
+        variant: 'primary'
+      }
+    ],
+    tech: [tech.typescript, tech.remix, tech.react],
+    objectFit: 'contain',
+    boxSizing: 'border-box',
+    paddingTop: '8px'
   },
   {
     title: 'node-webcam',
