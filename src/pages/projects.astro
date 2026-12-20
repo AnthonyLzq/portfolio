@@ -5,7 +5,6 @@ import ProjectItem, {
 import Layout from '../layouts/Layout.astro'
 import acecomLogo from '../static/images/acecom-logo.svg'
 import extendImagesLogo from '../static/images/extend-images-logo.png'
-import uniLogo from '../static/images/uni-logo-transparente-granate.png'
 import { tech } from '../utils'
 
 const projects: ProjectItemProps[] = [
@@ -91,40 +90,6 @@ const projects: ProjectItemProps[] = [
     objectFit: 'contain',
     boxSizing: 'border-box',
     paddingTop: '1.25rem'
-  },
-  {
-    title: 'Thesis Project II',
-    description:
-      'Real Time Face Recognition and Communication using IoT protocols',
-    role: 'Thesis project',
-    status: 'Live demo',
-    highlights: [
-      'Face recognition and real-time communication using IoT protocols.',
-      'Combines web dashboards, MQTT, TensorFlow and Raspberry Pi devices.'
-    ],
-    image: uniLogo.src,
-    url: 'https://thesis2.anthonylzq.dev',
-    links: [
-      {
-        href: 'https://thesis2.anthonylzq.dev',
-        label: 'Open demo',
-        variant: 'primary'
-      }
-    ],
-    tech: [
-      tech.typescript,
-      tech.node,
-      tech.remix,
-      tech.react,
-      tech.material,
-      tech['chart.js'],
-      tech['mqtt.js'],
-      tech.tensorflow,
-      tech.raspberry
-    ],
-    objectFit: 'contain',
-    boxSizing: 'border-box',
-    paddingTop: '8px'
   },
   {
     title: 'node-webcam',
