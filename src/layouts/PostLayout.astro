@@ -1,5 +1,6 @@
 ---
 import { SEO } from 'astro-seo'
+import Analytics from '@vercel/analytics/astro'
 
 import Header from '../components/Header.astro'
 import { postFrontmatterSchema } from '../schemas/postFrontmatter'
@@ -93,6 +94,7 @@ const jsonLd = {
       is:global
       set:html={`.post-article > h1:first-child { view-transition-name: post-title-${slug}; }`}
     />
+    <Analytics />
   </head>
   <body>
     <Header />
