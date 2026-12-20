@@ -29,6 +29,19 @@ const guides = await Promise.all(
 
 const SERIES = [
   {
+    short: 'Madagascar',
+    title: 'Madagascar (2005, Windows)',
+    description:
+      'The 2005 DreamWorks film tie-in from Toys for Bob and Beenox, playable again on handhelds.',
+    repo: {
+      href: 'https://github.com/AnthonyLzq/madagascar-pc-preservation',
+      label: 'madagascar-pc-preservation'
+    },
+    mirror: null,
+    games: [],
+    match: (slug: string) => slug.startsWith('madagascar')
+  },
+  {
     short: 'BIONICLE',
     title: 'BIONICLE series (2001-2006)',
     description:
