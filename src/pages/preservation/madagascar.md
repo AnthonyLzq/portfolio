@@ -124,6 +124,14 @@ Built from the owner's art (masters in `configs/madagascar/steam-input/covers/`)
 
 The CD carries the Spanish readme (`Docs\Readme\ESP\Readme.htm`), the license and the support HTML pages; there is no PDF manual. The launcher's Controles page lists every binding.
 
+## Preservation links
+
+- Archive item: <https://archive.org/details/madagascar-pc-preservation-pack> (live 2026-12-20 — original Spanish CD ISO ZIP + Spanish repack ZIP, this guide, Steam Input config/VDF/grid/covers, MANIFEST.md, CHECKSUMS.txt; every file verified md5 server == local).
+- Portfolio card: <https://www.anthonylzq.dev/preservation/madagascar/>.
+- Public mirror: <https://github.com/AnthonyLzq/madagascar-pc-preservation> (this guide, VDF, grid art, covers, configs README, CHECKSUMS, LICENSE).
+- Feature doc: `odd/tasks/madagascar-pc-preservation.md`.
+- Configs: `configs/madagascar/steam-input/` (VDF export, covers, grid, README).
+
 ## Status
 
-Installed at `C:\Games\Madagascar\Game\` (92 files, 737.9 MB) and playable on the Ally X (owner-confirmed: "Funciona joya"). Steam shortcut, grid art and the published Steam Input layout (workshop 3859884877) are wired. Public layer live: this portfolio card, the Archive.org item (madagascar-pc-preservation-pack, md5-verified) and the GitHub mirror madagascar-pc-preservation.
+Installed at `C:\Games\Madagascar\Game\` (92 files, 737.9 MB) and playable on the Ally X (owner-confirmed: "Funciona joya"). Steam shortcut, grid art and the published Steam Input layout (workshop 3859884877) are wired. Public preservation layer live: Archive.org item [madagascar-pc-preservation-pack](https://archive.org/details/madagascar-pc-preservation-pack), GitHub repo [madagascar-pc-preservation](https://github.com/AnthonyLzq/madagascar-pc-preservation), portfolio card [madagascar](https://www.anthonylzq.dev/preservation/madagascar/).
