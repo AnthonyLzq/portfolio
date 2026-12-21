@@ -5,6 +5,7 @@ import ProjectItem, {
 import Layout from '../layouts/Layout.astro'
 import acecomLogo from '../static/images/acecom-logo.svg'
 import extendImagesLogo from '../static/images/extend-images-logo.png'
+import medicationRegimenLogo from '../static/images/medication-regimen-logo.svg'
 import uniLogo from '../static/images/uni-logo-transparente-granate.png'
 import { tech } from '../utils'
 
@@ -19,7 +20,7 @@ const projects: ProjectItemProps[] = [
       'Prescriptions, schedules and doses become a live Mermaid gantt, exportable as a Full HD PNG or raw Mermaid code.',
       'Astro + React with i18n (es/en/pt); regimen state stays in the browser (localStorage).'
     ],
-    image: 'https://mr.anthonylzq.dev/og.png',
+    image: medicationRegimenLogo.src,
     url: 'https://mr.anthonylzq.dev',
     links: [
       {
@@ -33,7 +34,10 @@ const projects: ProjectItemProps[] = [
         variant: 'secondary'
       }
     ],
-    tech: [tech.astro, tech.typescript, tech.react]
+    tech: [tech.astro, tech.typescript, tech.react],
+    objectFit: 'contain',
+    boxSizing: 'border-box',
+    paddingTop: '0.5rem'
   },
   {
     title: 'Simba.js',
