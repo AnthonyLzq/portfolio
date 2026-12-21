@@ -31,7 +31,8 @@ const COVERS: Record<string, CoverEntry> = {
     file: 'bionicle-matoran-adventures/bionicle-matoran-adventures-cover-2.webp'
   },
   'order-up': {
-    file: 'order-up/order-up-cover.webp'
+    file: 'order-up/order-up-cover.webp',
+    position: 'right bottom'
   },
   'crazy-taxi': {
     file: 'crazy-taxi/crazy-taxi-cover-2.webp'

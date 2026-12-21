@@ -119,6 +119,9 @@ const PLATFORMS = [
                     src={game.cover.image.src}
                     alt=''
                     loading='lazy'
+                    style={game.cover.position
+                      ? `object-position: ${game.cover.position}`
+                      : undefined}
                   />
                 )}
                 <span class='game-card-body'>
