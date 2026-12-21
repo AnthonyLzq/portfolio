@@ -1,302 +1,61 @@
 ---
 import BlogEntry from './BlogEntry.astro'
 import Layout from '../layouts/Layout.astro'
-import { coverFor } from '../utils/preservationCovers'
+import { SERIES, slugify } from '../utils/preservationSeries'
 
-type GuideFrontmatter = {
-  title: string
-  pubDate: string
-  description: string
-  minutesRead: string
-  tags: string[]
-}
+const PS3 = new Set(['pes2013-copa-movistar-pack', 'order-up'])
+const GBA = new Set([
+  'bionicle-quest-for-the-toa',
+  'bionicle-matoran-adventures',
+  'bionicle-maze-of-shadows'
+])
 
-type Guide = {
-  frontmatter: GuideFrontmatter
-  url: string
-  slug: string
-}
+const platformOf = (slug: string) => (PS3.has(slug) ? 'ps3' : 'handheld')
+const tagOf = (slug: string) =>
+  PS3.has(slug) ? 'PS3' : GBA.has(slug) ? 'GBA' : 'PC'
 
-const guides = await Promise.all(
-  Object.entries(import.meta.glob<Guide>('../pages/preservation/*.md')).map(
-    ([path, loader]) =>
-      loader().then(post => ({
-        ...post,
-        slug: path.replace('../pages/preservation/', '').replace('.md', '')
-      }))
-  )
-)
-
-const SERIES = [
-  {
-    short: 'Order Up!!',
-    title: 'Order Up!! (2012, PS3)',
-    description:
-      'The 2012 PS3 cooking and restaurant-management game, preserved and playable on real hardware.',
-    repo: {
-      href: 'https://github.com/AnthonyLzq/order-up-ps3-preservation',
-      label: 'order-up-ps3-preservation'
-    },
-    mirror: {
-      href: 'https://archive.org/details/order-up-ps3-preservation-pack',
-      label: 'Archive.org'
-    },
-    games: [],
-    match: (slug: string) => slug.startsWith('order-up')
-  },
-  {
-    short: 'Crazy Taxi',
-    title: 'Crazy Taxi (1999-2002)',
-    description:
-      "Sega's arcade driving classic, ported to Windows in 2002 and playable again on handhelds.",
-    repo: {
-      href: 'https://github.com/AnthonyLzq/crazy-taxi-pc-preservation',
-      label: 'crazy-taxi-pc-preservation'
-    },
-    mirror: {
-      href: 'https://archive.org/details/crazy-taxi-pc-preservation-pack',
-      label: 'Archive.org'
-    },
-    games: [],
-    match: (slug: string) => slug.startsWith('crazy-taxi')
-  },
-  {
-    short: 'Madagascar',
-    title: 'Madagascar (2005, Windows)',
-    description:
-      'The 2005 DreamWorks film tie-in from Toys for Bob and Beenox, playable again on handhelds.',
-    repo: {
-      href: 'https://github.com/AnthonyLzq/madagascar-pc-preservation',
-      label: 'madagascar-pc-preservation'
-    },
-    mirror: {
-      href: 'https://archive.org/details/madagascar-pc-preservation-pack',
-      label: 'Archive.org'
-    },
-    games: [],
-    match: (slug: string) => slug.startsWith('madagascar')
-  },
-  {
-    short: 'BIONICLE',
-    title: 'BIONICLE series (2001-2006)',
-    description:
-      'Six preserved games of the Mata Nui saga: Quest for the Toa (GBA), The Legend of Mata Nui (2001), Matoran Adventures (GBA), The Game (2003), Maze of Shadows (GBA) and Heroes (2006).',
-    order: [
-      'bionicle-quest-for-the-toa',
-      'bionicle-lomn',
-      'bionicle-matoran-adventures',
-      'bionicle-the-game',
-      'bionicle-maze-of-shadows',
-      'bionicle-heroes'
-    ],
-    repo: null,
-    mirror: null,
-    games: [
-      {
-        label: 'Quest for the Toa (2001, GBA)',
-        repo: {
-          href: 'https://github.com/AnthonyLzq/bionicle-quest-for-the-toa-gba-preservation',
-          label: 'bionicle-quest-for-the-toa-gba-preservation'
-        },
-        mirror: {
-          href: 'https://archive.org/details/bionicle-qftt-gba-preservation-pack',
-          label: 'Archive.org'
-        }
-      },
-      {
-        label: 'The Legend of Mata Nui (2001)',
-        repo: {
-          href: 'https://github.com/AnthonyLzq/bionicle-lomn-pc-preservation',
-          label: 'bionicle-lomn-pc-preservation'
-        },
-        mirror: {
-          href: 'https://archive.org/details/bionicle-lomn-pc-preservation-pack',
-          label: 'Archive.org'
-        }
-      },
-      {
-        label: 'Matoran Adventures (2002, GBA)',
-        repo: {
-          href: 'https://github.com/AnthonyLzq/bionicle-matoran-adventures-gba-preservation',
-          label: 'bionicle-matoran-adventures-gba-preservation'
-        },
-        mirror: {
-          href: 'https://archive.org/details/bionicle-matoran-adventures-gba-preservation-pack',
-          label: 'Archive.org'
-        }
-      },
-      {
-        label: 'The Game (2003)',
-        repo: {
-          href: 'https://github.com/AnthonyLzq/bionicle-the-game-pc-preservation',
-          label: 'bionicle-the-game-pc-preservation'
-        },
-        mirror: {
-          href: 'https://archive.org/details/bionicle-the-game-pc-preservation-pack',
-          label: 'Archive.org'
-        }
-      },
-      {
-        label: 'Maze of Shadows (2004-2005, GBA)',
-        repo: {
-          href: 'https://github.com/AnthonyLzq/bionicle-maze-of-shadows-gba-preservation',
-          label: 'bionicle-maze-of-shadows-gba-preservation'
-        },
-        mirror: {
-          href: 'https://archive.org/details/bionicle-maze-of-shadows-gba-preservation',
-          label: 'Archive.org'
-        }
-      },
-      {
-        label: 'Heroes (2006)',
-        repo: {
-          href: 'https://github.com/AnthonyLzq/bionicle-heroes-pc-preservation',
-          label: 'bionicle-heroes-pc-preservation'
-        },
-        mirror: {
-          href: 'https://archive.org/details/bionicle-heroes-pc-preservation-pack',
-          label: 'Archive.org'
-        }
-      }
-    ],
-    match: (slug: string) => slug.startsWith('bionicle')
-  },
-  {
-    short: 'Oni',
-    title: 'Oni (2001, Windows)',
-    description:
-      "Bungie West's 2001 third-person action game, running again on handhelds through the Anniversary Edition mod.",
-    repo: {
-      href: 'https://github.com/AnthonyLzq/oni-pc-preservation',
-      label: 'oni-pc-preservation'
-    },
-    mirror: {
-      href: 'https://archive.org/details/oni-pc-preservation-pack',
-      label: 'Archive.org'
-    },
-    games: [],
-    match: (slug: string) => slug.startsWith('oni')
-  },
-  {
-    short: 'Claw',
-    title: 'Claw (1997, Windows)',
-    description:
-      'Monolith\'s 1997 pirate platformer, running again on handhelds with dgVoodoo 2 and a Steam Input layout.',
-    repo: {
-      href: 'https://github.com/AnthonyLzq/claw-pc-preservation',
-      label: 'claw-pc-preservation'
-    },
-    mirror: {
-      href: 'https://archive.org/details/claw-pc-preservation-pack',
-      label: 'Archive.org'
-    },
-    games: [],
-    match: (slug: string) => slug.startsWith('claw')
-  },
-  {
-    short: 'Warhammer 40K',
-    title: 'Warhammer 40,000 PC series (1992-1993)',
-    description:
-      'Space Crusade (1992) and Space Hulk (1993), two Warhammer 40,000 DOS classics running again on handhelds through DOSBox Staging.',
-    repo: null,
-    mirror: null,
-    games: [
-      {
-        label: 'Space Crusade',
-        repo: {
-          href: 'https://github.com/AnthonyLzq/space-crusade-pc-preservation',
-          label: 'space-crusade-pc-preservation'
-        },
-        mirror: {
-          href: 'https://archive.org/details/space-crusade-pc-preservation-pack',
-          label: 'Archive.org'
-        }
-      },
-      {
-        label: 'Space Hulk',
-        repo: {
-          href: 'https://github.com/AnthonyLzq/space-hulk-pc-preservation',
-          label: 'space-hulk-pc-preservation'
-        },
-        mirror: {
-          href: 'https://archive.org/details/space-hulk-pc-preservation-pack-v2',
-          label: 'Archive.org'
-        }
-      }
-    ],
-    match: (slug: string) =>
-      slug.startsWith('space-crusade') || slug.startsWith('space-hulk')
-  },
-  {
-    short: 'Disney classics',
-    title: 'Disney classics: Hercules (1997) and Tarzan (1999)',
-    description:
-      'Eurocom DirectDraw/Glide-era engine family for Hercules (1997) and Tarzan (1999).',
-    repo: {
-      href: 'https://github.com/AnthonyLzq/disney-classics-pc-preservation',
-      label: 'disney-classics-pc-preservation'
-    },
-    mirror: {
-      href: 'https://archive.org/details/disney-classics-pc-preservation-pack',
-      label: 'Archive.org'
-    },
-    games: [],
-    match: (slug: string) =>
-      slug.startsWith('hercules') || slug.startsWith('tarzan')
-  },
-  {
-    short: 'Harry Potter PC',
-    title: 'Harry Potter PC series (2001-2011)',
-    description: 'Three engine generations across the 8-game saga (2001-2011).',
-    repo: {
-      href: 'https://github.com/AnthonyLzq/harry-potter-pc-preservation',
-      label: 'harry-potter-pc-preservation'
-    },
-    mirror: {
-      href: 'https://archive.org/details/harry-potter-pc-preservation-pack',
-      label: 'Archive.org'
-    },
-    games: [],
-    match: (slug: string) => slug.startsWith('hp')
-  },
-  {
-    short: 'PES 2013',
-    title: 'PES 2013 (PS3): Copa Movistar 2013',
-    description: 'Copa Movistar 2013 Peruvian league pack for BLUS31029 (PS3).',
-    repo: {
-      href: 'https://github.com/AnthonyLzq/pes2013-ps3-copa-movistar-pack',
-      label: 'pes2013-ps3-copa-movistar-pack'
-    },
-    mirror: {
-      href: 'https://archive.org/details/pes-2013-ps3-copa-movistar-2013-pack-blus31029',
-      label: 'Archive.org'
-    },
-    games: [],
-    match: (slug: string) => slug.startsWith('pes')
-  }
-].map(series => ({
+const SERIES_WITH_PLATFORM = SERIES.map(series => ({
   ...series,
-  guides: guides
-    .filter(guide => series.match(guide.slug))
-    .sort((a, b) => {
-      const order = 'order' in series ? series.order : undefined
-      if (order) {
-        const ia = order.indexOf(a.slug)
-        const ib = order.indexOf(b.slug)
-        if (ia !== -1 || ib !== -1) {
-          return (ia === -1 ? order.length : ia) - (ib === -1 ? order.length : ib)
-        }
-      }
-      return a.slug.localeCompare(b.slug)
-    })
-    .map(guide => ({ ...guide, cover: coverFor(guide.slug) }))
+  platform:
+    series.guides.length > 0 &&
+    series.guides.every(guide => platformOf(guide.slug) === 'ps3')
+      ? 'ps3'
+      : 'handheld'
 }))
 
-const slugify = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '')
+const PLATFORMS = [
+  {
+    id: 'handheld',
+    label: 'PC & ROG Ally X',
+    shortLabel: 'PC & Ally X',
+    note: 'Windows, DOS and Game Boy Advance (mGBA) on the ROG Ally X.'
+  },
+  {
+    id: 'ps3',
+    label: 'PlayStation 3',
+    shortLabel: 'PS3',
+    note: 'Native PlayStation 3 hardware with HEN.'
+  }
+].map(platform => {
+  const series = SERIES_WITH_PLATFORM.filter(
+    item => item.platform === platform.id
+  )
+  const games = series.flatMap(item =>
+    item.guides.map(guide => {
+      const match = guide.frontmatter.title.match(/^(.*?)\s*\(([^)]+)\)\s*$/)
+      const name = match ? match[1] : guide.frontmatter.title
+      const year = match ? (match[2].split(',').pop() ?? '').trim() : ''
+      return {
+        ...guide,
+        name,
+        year,
+        tag: tagOf(guide.slug),
+        description: guide.frontmatter.description
+      }
+    })
+  )
+  return { ...platform, series, games }
+})
 ---
 
 <Layout
@@ -311,75 +70,138 @@ const slugify = (value: string) =>
       its cause and fix, and the final verified stack, per game.
     </p>
 
-    <nav class='series-toc' aria-label='Series'>
-      <span>Jump to:</span>
-      {SERIES.map(series => <a href={`#${slugify(series.short)}`}>{series.short}</a>)}
-    </nav>
+    <div class='platform-tabs' role='tablist' aria-label='Platform'>
+      {
+        PLATFORMS.map((platform, index) => (
+          <button
+            type='button'
+            role='tab'
+            class='platform-tab'
+            id={`platform-tab-${platform.id}`}
+            data-platform={platform.id}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`platform-panel-${platform.id}`}
+          >
+            <span class='platform-tab-name'>
+              <span class='platform-tab-label-full'>{platform.label}</span>
+              <span class='platform-tab-label-short'>
+                {platform.shortLabel}
+              </span>
+            </span>
+            <span class='platform-tab-count'>{platform.games.length}</span>
+          </button>
+        ))
+      }
+    </div>
 
     {
-      SERIES.map(series => (
-        <section class='series' id={slugify(series.short)}>
-          <h2>{series.title}</h2>
-          <p class='series-desc'>{series.description}</p>
-          {
-            (series.repo || series.mirror) && (
-              <p class='series-meta'>
-                {series.repo && (
-                  <>
-                    Preserved in{' '}
-                    <a href={series.repo.href}>{series.repo.label}</a>
-                  </>
+      PLATFORMS.map((platform, index) => (
+        <div
+          class='platform-panel'
+          id={`platform-panel-${platform.id}`}
+          role='tabpanel'
+          aria-labelledby={`platform-tab-${platform.id}`}
+          data-platform={platform.id}
+          hidden={index !== 0}
+        >
+          <p class='platform-note'>{platform.note}</p>
+
+          <div class='game-bar' aria-label={`Games: ${platform.label}`}>
+            {platform.games.map(game => (
+              <a
+                class='game-card'
+                href={game.url}
+                title={game.description}
+              >
+                {game.cover?.image && (
+                  <img
+                    class='game-card-cover'
+                    src={game.cover.image.src}
+                    alt=''
+                    loading='lazy'
+                  />
                 )}
-                {series.repo && series.mirror && ' and '}
-                {series.mirror && (
-                  <>
-                    mirrored on{' '}
-                    <a href={series.mirror.href}>{series.mirror.label}</a>
-                  </>
-                )}
-              </p>
-            )
-          }
-          {
-            series.games.length > 0 && (
-              <ul class='series-games'>
-                {series.games.map(game => (
-                  <li>
-                    <strong>{game.label}:</strong>{' '}
-                    {game.repo ? (
-                      <a href={game.repo.href}>{game.repo.label}</a>
-                    ) : (
-                      'repo pending'
-                    )}
-                    {game.mirror && (
-                      <>
-                        {' · '}
-                        <a href={game.mirror.href}>{game.mirror.label}</a>
-                      </>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-          <div class='guides-grid'>
-            {series.guides.map(guide => (
-              <BlogEntry
-                title={guide.frontmatter.title}
-                pubDate={guide.frontmatter.pubDate}
-                description={guide.frontmatter.description}
-                minutesRead={guide.frontmatter.minutesRead}
-                tags={guide.frontmatter.tags}
-                url={guide.url}
-                headingLevel='h3'
-                image={guide.cover?.image.src}
-                imageFit={guide.cover?.fit}
-                imagePosition={guide.cover?.position}
-                imageTransitionName={guide.cover ? `cover-${guide.slug}` : undefined}
-              />
+                <span class='game-card-body'>
+                  <span class='game-card-name'>{game.name}</span>
+                  <span class='game-card-meta'>
+                    <span class='game-card-tag'>{game.tag}</span>
+                    <span>{game.year}</span>
+                  </span>
+                </span>
+              </a>
             ))}
           </div>
-        </section>
+
+          <nav class='series-toc' aria-label='Series'>
+            <span>Series:</span>
+            {platform.series.map(series => (
+              <a href={`#${slugify(series.short)}`}>{series.short}</a>
+            ))}
+          </nav>
+
+          {platform.series.map(series => (
+            <section class='series' id={slugify(series.short)}>
+              <h2>{series.title}</h2>
+              <p class='series-desc'>{series.description}</p>
+              {(series.repo || series.mirror) && (
+                <p class='series-meta'>
+                  {series.repo && (
+                    <>
+                      Preserved in{' '}
+                      <a href={series.repo.href}>{series.repo.label}</a>
+                    </>
+                  )}
+                  {series.repo && series.mirror && ' and '}
+                  {series.mirror && (
+                    <>
+                      mirrored on{' '}
+                      <a href={series.mirror.href}>{series.mirror.label}</a>
+                    </>
+                  )}
+                </p>
+              )}
+              {series.games.length > 0 && (
+                <ul class='series-games'>
+                  {series.games.map(game => (
+                    <li>
+                      <strong>{game.label}:</strong>{' '}
+                      {game.repo ? (
+                        <a href={game.repo.href}>{game.repo.label}</a>
+                      ) : (
+                        'repo pending'
+                      )}
+                      {game.mirror && (
+                        <>
+                          {' · '}
+                          <a href={game.mirror.href}>{game.mirror.label}</a>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div class='guides-grid'>
+                {series.guides.map(guide => (
+                  <BlogEntry
+                    title={guide.frontmatter.title}
+                    pubDate={guide.frontmatter.pubDate}
+                    description={guide.frontmatter.description}
+                    minutesRead={guide.frontmatter.minutesRead}
+                    tags={guide.frontmatter.tags}
+                    url={guide.url}
+                    headingLevel='h3'
+                    image={guide.cover?.image.src}
+                    imageFit={guide.cover?.fit}
+                    imagePosition={guide.cover?.position}
+                    imageTransitionName={
+                      guide.cover ? `cover-${guide.slug}` : undefined
+                    }
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       ))
     }
 
@@ -418,6 +240,47 @@ const slugify = (value: string) =>
   </div>
 </Layout>
 
+<script>
+  const tabs = document.querySelectorAll<HTMLElement>('.platform-tab')
+  const panels = document.querySelectorAll<HTMLElement>('.platform-panel')
+  const DEFAULT_PLATFORM = 'handheld'
+
+  const activate = (platform: string) => {
+    tabs.forEach(tab =>
+      tab.setAttribute(
+        'aria-selected',
+        tab.dataset.platform === platform ? 'true' : 'false'
+      )
+    )
+    panels.forEach(panel => {
+      if (panel.dataset.platform === platform) {
+        panel.removeAttribute('hidden')
+      } else {
+        panel.setAttribute('hidden', '')
+      }
+    })
+  }
+
+  const hasPlatform = (platform: string) =>
+    document.querySelector(`.platform-panel[data-platform="${platform}"]`) !==
+    null
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const platform = tab.dataset.platform ?? DEFAULT_PLATFORM
+      activate(platform)
+      const url = new URL(window.location.href)
+      url.searchParams.set('platform', platform)
+      window.history.replaceState(null, '', url)
+    })
+  })
+
+  const requested = new URLSearchParams(window.location.search).get('platform')
+  if (requested && hasPlatform(requested)) {
+    activate(requested)
+  }
+</script>
+
 <style>
   .preservation-page {
     margin-inline: auto;
@@ -431,12 +294,154 @@ const slugify = (value: string) =>
     margin-bottom: 1rem;
   }
 
+  .platform-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 0;
+    border-bottom: 1px solid #e5e7eb;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .platform-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .platform-tab {
+    align-items: center;
+    appearance: none;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-bottom: none;
+    border-radius: 0.6rem 0.6rem 0 0;
+    color: #374151;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+  }
+
+  .platform-tab:hover {
+    background: #ede9fe;
+    color: #6b21a8;
+  }
+
+  .platform-tab[aria-selected='true'] {
+    background: #6b21a8;
+    border-color: #6b21a8;
+    color: #fff;
+  }
+
+  .platform-tab-label-short {
+    display: none;
+  }
+
+  .platform-tab-count {
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.05rem 0.45rem;
+  }
+
+  .platform-tab[aria-selected='true'] .platform-tab-count {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .platform-panel[hidden] {
+    display: none;
+  }
+
+  .platform-note {
+    color: #6a717f;
+    font-size: 0.85rem;
+    margin: 0.75rem 0 0.75rem;
+  }
+
+  .game-bar {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding: 0.25rem 0.25rem 0.9rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .game-card {
+    background: #fff;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    color: inherit;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    overflow: hidden;
+    scroll-snap-align: start;
+    text-decoration: none;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+    width: 168px;
+  }
+
+  .game-card:hover {
+    box-shadow: 0 6px 16px rgba(107, 33, 168, 0.16);
+    transform: translateY(-2px);
+  }
+
+  .game-card-cover {
+    display: block;
+    height: 86px;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .game-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.5rem 0.6rem 0.6rem;
+  }
+
+  .game-card-name {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.2;
+    min-height: 2.1em;
+    overflow: hidden;
+  }
+
+  .game-card-meta {
+    align-items: center;
+    color: #6a717f;
+    display: flex;
+    font-size: 0.72rem;
+    gap: 0.35rem;
+  }
+
+  .game-card-tag {
+    background: #ede9fe;
+    border-radius: 999px;
+    color: #5b21b6;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.08rem 0.4rem;
+  }
+
   .series-toc {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
     align-items: center;
-    margin: 1.25rem 0 0.5rem;
+    margin: 0.5rem 0 0.5rem;
     padding: 0.5rem 0.75rem;
     border-left: 3px solid #6b21a8;
     background: #faf5ff;
@@ -532,6 +537,48 @@ const slugify = (value: string) =>
     color: #6a717f;
     font-size: 0.9rem;
     margin-top: 2.5rem;
+  }
+
+  @media (max-width: 520px) {
+    .platform-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+
+    .platform-tab {
+      font-size: 0.86rem;
+      gap: 0.35rem;
+      justify-content: center;
+      padding: 0.5rem 0.4rem;
+      text-align: center;
+    }
+
+    .platform-tab-label-full {
+      display: none;
+    }
+
+    .platform-tab-label-short {
+      display: inline;
+    }
+
+    .platform-tab-count {
+      font-size: 0.68rem;
+      padding: 0.05rem 0.35rem;
+    }
+
+    .platform-note {
+      font-size: 0.8rem;
+      margin: 0.6rem 0;
+    }
+
+    .game-card {
+      width: 148px;
+    }
+
+    .game-card-cover {
+      height: 78px;
+    }
   }
 
   @media (max-width: 480px) {

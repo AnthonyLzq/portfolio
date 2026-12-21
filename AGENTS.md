@@ -34,6 +34,12 @@ repository.
 - **Index grouping:** related games share one series block with a
   subtitle (e.g. "Warhammer 40,000 PC series"), newest series first;
   list repo/mirror links per game inside the block.
+- **Preservation index:** series data lives in
+  `src/utils/preservationSeries.ts`; the page renders platform tabs
+  (`PC & ROG Ally X` = everything running on the Ally X incl. GBA via
+  mGBA; `PlayStation 3` = native PS3) stored in `?platform=handheld|ps3`
+  so a tab selection is shareable, a horizontal game strip per tab, then
+  the series blocks. Mobile (<=520px) uses short tab labels.
 - **Covers:** live in `src/static/images/preservation/<card-slug>/` and
   are registered in `src/utils/preservationCovers.ts` (one entry per
   guide slug; `fit` only for logos, `position` only when a crop needs
