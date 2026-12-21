@@ -24,6 +24,9 @@ const coverModules = import.meta.glob<ImageMetadata>(
 )
 
 const COVERS: Record<string, CoverEntry> = {
+  'bionicle-maze-of-shadows': {
+    file: 'bionicle-maze-of-shadows/bionicle-maze-of-shadows-cover-1.webp'
+  },
   'bionicle-matoran-adventures': {
     file: 'bionicle-matoran-adventures/bionicle-matoran-adventures-cover-2.webp'
   },
