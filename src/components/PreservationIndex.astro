@@ -29,6 +29,22 @@ const guides = await Promise.all(
 
 const SERIES = [
   {
+    short: 'Order Up!!',
+    title: 'Order Up!! (2012, PS3)',
+    description:
+      'The 2012 PS3 cooking and restaurant-management game, preserved and playable on real hardware.',
+    repo: {
+      href: 'https://github.com/AnthonyLzq/order-up-ps3-preservation',
+      label: 'order-up-ps3-preservation'
+    },
+    mirror: {
+      href: 'https://archive.org/details/order-up-ps3-preservation-pack',
+      label: 'Archive.org'
+    },
+    games: [],
+    match: (slug: string) => slug.startsWith('order-up')
+  },
+  {
     short: 'Crazy Taxi',
     title: 'Crazy Taxi (1999-2002)',
     description:
