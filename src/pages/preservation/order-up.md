@@ -18,7 +18,7 @@ Order Up!! (SuperVillain Studios, published by Ignition/Funbox) is a cooking and
 
 A **rebuilt, mountable copy** is preserved alongside: `02_Order Up (rebuild).iso`, SHA-256 `e67a8b8349ee96fff0826b0227f7666bf86b6c79a13cecf283f92feb9959452a`, 1,078,347,776 bytes, made with `extractps3iso` + `makeps3iso` from [bucanero/ps3iso-utils](https://github.com/bucanero/ps3iso-utils) (macOS release `277db7de`). The original ISO does not mount on webMAN; the rebuild does (see below). The original remains the preservation master.
 
-Preserved in [`order-up-ps3-preservation`](https://github.com/AnthonyLzq/order-up-ps3-preservation) and mirrored on [Archive.org](https://archive.org/details/order-up-ps3-preservation-pack).
+Both images are in the [Order Up!! PS3 Preservation Pack](https://archive.org/details/order-up-ps3-preservation-pack) on Archive.org; this guide and the disc assets are mirrored at [AnthonyLzq/order-up-ps3-preservation](https://github.com/AnthonyLzq/order-up-ps3-preservation).
 
 ## Install (PS3 with HEN)
 
@@ -51,4 +51,21 @@ Preserved in [`order-up-ps3-preservation`](https://github.com/AnthonyLzq/order-u
 
 ## Status
 
-2026-12-21: mounted on the owner's PS3 and launched from the XMB - single player works. Pending: 2-player split-screen confirmation. Public layer live: this portfolio card, the Archive.org item (order-up-ps3-preservation-pack, md5-verified) and the GitHub mirror order-up-ps3-preservation.
+2026-12-21: mounted on the owner's PS3 and launched from the XMB - single player works. Pending: 2-player split-screen confirmation.
+
+## Recurring mount error (observed again 2026-12-21)
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The XMB entry for the game fails again with a mount error, though it played fine before | The virtual disc mount does not survive a PS3 reboot (and HEN itself must be re-enabled after one) | Re-enable HEN, then mount again: XMB entry → X, or `http://<ps3-ip>/mount.ps3/dev_hdd0/PS3ISO/Order%20Up%20(rebuild).iso` - HTTP 200 and `/dev_bdvd` showing `PS3_GAME` prove the mount. The entry named "Order Up!!" in webMAN's game list IS the rebuild: webMAN shows the game's internal title (PARAM.SFO), not the filename |
+
+## Multiplayer notes
+
+The PS3 port is the only version with local multiplayer: split-screen co-op and turn-based competitive, 2 players, no online (the 3DS version also has it). Confirmed by the owner (2026-12-21):
+
+- The tutorial is single-player only: both players cannot play it at once. It has 4 stages, so a practical split is 2 stages per player.
+- After the tutorial and buying your restaurant, 2-player split-screen unlocks. Buying a second chef is NOT required (only if you want one).
+
+No manual is included on the disc; contemporary reviews of this port already reported freezes in co-op, so treat 2P as best-effort.
+
+
