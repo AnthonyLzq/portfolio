@@ -77,6 +77,12 @@ The shortcut is launched through Steam (direct to `javaw.exe`), so Steam Input d
 - Verification (2026-12-24): console log on launch showed `Loaded Config for Local Selection Path for App ID 2358210490, Controller 0: ...\config\bionicle challenge\b05-1b4c-af78bb5.vdf` with no KeyValues errors (a first draft missing a closing brace failed with `KeyValues Error: ReadSectionFromBuffer: got EOF instead of keyname` and fell back to `controller_xbox360_gamepad_joystick.vdf`).
 - Mouse/wheel/flickstick groups are not referenced by `group_source_bindings` (right stick and trackpads disabled).
 
+## Community layout (shared)
+
+The complete layout is shared with the Steam community through the same flow as the rest of the collection: in Steam, open the game's **Controller Settings → Load new Layout → Community Layouts** and pick **"BIONICLE Challenge - Xbox Rog Ally X"** (direct link: `steam://controllerconfig/2358210490/3862415457`; workshop id **3862415457**, author `xdxdxd`).
+
+![Steam Input layout for BIONICLE Challenge](/layouts/bionicle-challenge.png)
+
 ## Steam
 
 | Field | Value |
@@ -92,7 +98,7 @@ The shortcut is launched through Steam (direct to `javaw.exe`), so Steam Input d
 - Shortcut name is `BIONICLE Challenge` (owner request, 2026-12-24; came from `LEGO BIONICLE Challenge`). appid = `crc32(Exe + AppName) | 0x80000000` is name-derived, so every rename re-derives the appid and the grid art filenames; StartDir is stored unquoted.
 - Grid art (2026-12-24, from the owner's masters): built from `bionicle-challenge-cover-1.png` / `-cover-2.png` / `-logo.png` (masters at `configs/bionicle-challenge/steam-input/covers/`) into `configs/bionicle-challenge/steam-input/grid/`: `2358210490.png` (460x215, header), `2358210490p.png` (600x900, poster), `2358210490_hero.png` (1920x620, hero), `2358210490_logo.png` (1024x1024, opaque square), `2358210490_icon.png` (64x64). Installed in `config\grid\`; masters also in `Pictures\Portadas\` on the Ally. First-pass art (2026-12-23) used the Internet Archive cover.
 - `shortcuts.vdf` edited while Steam was fully closed, with a byte-exact round-trip check; backup `C:\Games\BIONICLE-Challenge\shortcuts.vdf.orig`.
-- Steam Input layout: configured (2026-12-24) - custom `controller_xbox360` layout for appid `2358210490` (left stick + D-pad -> WASD, A -> Enter, B -> E, LB/RB -> Q/E; see "Steam Input (gamepad)" under Controls). KEmulator still reads the pad natively (jinput) when launched outside Steam.
+- Steam Input layout: configured (2026-12-24) - custom `controller_xbox360` layout for appid `2358210490` (left stick + D-pad -> WASD, A -> Enter, B -> E, LB/RB -> Q/E; see "Steam Input (gamepad)" under Controls). Published to the Steam community by the owner as **"BIONICLE Challenge - Xbox Rog Ally X"**, workshop id **3862415457** — `steam://controllerconfig/2358210490/3862415457`; layout details screenshot `configs/bionicle-challenge/steam-input/layout-screenshot.png`. KEmulator still reads the pad natively (jinput) when launched outside Steam.
 - Steam rewrites `shortcuts.vdf` from memory on exit: re-edit only with Steam closed.
 
 ## Problems and fixes
