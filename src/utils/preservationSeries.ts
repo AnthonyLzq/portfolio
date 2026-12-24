@@ -75,16 +75,17 @@ export const SERIES = [
   },
   {
     short: 'BIONICLE',
-    title: 'BIONICLE series (2001-2006)',
+    title: 'BIONICLE series (2001-2007)',
     description:
-      'Six preserved games of the Mata Nui saga: Quest for the Toa (GBA), The Legend of Mata Nui (2001), Matoran Adventures (GBA), The Game (2003), Maze of Shadows (GBA) and Heroes (2006).',
+      'Seven preserved games of the Mata Nui saga: Quest for the Toa (GBA), The Legend of Mata Nui (2001), Matoran Adventures (GBA), The Game (2003), Maze of Shadows (GBA), Heroes (2006) and Challenge (J2ME).',
     order: [
       'bionicle-quest-for-the-toa',
       'bionicle-lomn',
       'bionicle-matoran-adventures',
       'bionicle-the-game',
       'bionicle-maze-of-shadows',
-      'bionicle-heroes'
+      'bionicle-heroes',
+      'bionicle-challenge'
     ],
     repo: null,
     mirror: null,
@@ -152,6 +153,17 @@ export const SERIES = [
         },
         mirror: {
           href: 'https://archive.org/details/bionicle-heroes-pc-preservation-pack',
+          label: 'Archive.org'
+        }
+      },
+      {
+        label: 'Challenge (2007, J2ME)',
+        repo: {
+          href: 'https://github.com/AnthonyLzq/bionicle-challenge-j2me-preservation',
+          label: 'bionicle-challenge-j2me-preservation'
+        },
+        mirror: {
+          href: 'https://archive.org/details/bionicle-challenge-j2me-preservation-pack',
           label: 'Archive.org'
         }
       }
