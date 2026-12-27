@@ -171,18 +171,25 @@ or import it from the layout editor, then apply it from Controller Settings.
 
 ![Steam Input layout for Disney's Tarzan](/layouts/tarzan.png)
 
-Keyboard outputs only:
+The layout sends the game's default keyboard bindings; the right stick is the mouse.
 
 | Ally X control | Output | Action |
 |---|---|---|
-| A | Keyboard X | Jump |
-| X | Keyboard Z | Pound |
-| B | Keyboard C | High throw |
-| Y | Keyboard D | Low throw |
+| A | Keyboard Left Ctrl | Jump |
+| B | Keyboard Space | Pound |
+| X | Keyboard X | Stab weapon |
+| Y | Keyboard Left Shift | High throw |
+| RB | Keyboard Left Alt | Low throw |
+| LB | Keyboard S | Next weapon |
 | Left stick + D-pad | Arrow Keys | Move / menus |
+| Left stick click | Keyboard Left Shift | High throw |
+| Right stick | Mouse (click: left button) | Pointer |
 | RT | Keyboard Enter | Confirm / recovery |
-| LT | Keyboard Escape | Back / skip cinematics |
+| LT | Keyboard Backspace | Not listed in the in-game key menu |
+| Start | Keyboard Escape | Back / skip cinematics |
 | Select | Keyboard F2 | In-game options menu |
+
+Not mapped: swipe weapon (`Z`), previous weapon (`A`) and show status (`Tab`).
 
 ## Notes
 

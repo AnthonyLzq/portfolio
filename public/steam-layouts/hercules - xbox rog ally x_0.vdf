@@ -1,13 +1,13 @@
 "controller_mappings"
 {
 	"version"		"3"
-	"revision"		"7"
+	"revision"		"13"
 	"title"		"Hércules - Xbox Rog Ally X"
-	"description"		"Your modified layout for this game."
+	"description"		"#SettingsController_AutosaveDescription"
 	"creator"		"76561198144261045"
-	"progenitor"		""
-	"url"		"autosave://C:\\Program Files (x86)\\Steam\\steamapps\\common\\Steam Controller Configs\\183995317\\config\\disney's hercules\\b05-1b4c-af78bb5.vdf"
-	"export_type"		"personal_local"
+	"progenitor"		"workshop://3854660225"
+	"url"		"workshop://3854660225"
+	"export_type"		"community"
 	"controller_type"		"controller_xbox360"
 	"controller_caps"		"1590271"
 	"major_revision"		"0"
@@ -373,7 +373,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press W, Move Forward, , "
+							"binding"		"key_press UP_ARROW, Move Forward, , "
 						}
 						"settings"
 						{
@@ -394,7 +394,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press S, Move Back, , "
+							"binding"		"key_press DOWN_ARROW, Move Back, , "
 						}
 						"settings"
 						{
@@ -415,7 +415,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press D, Move Right, , "
+							"binding"		"key_press RIGHT_ARROW, Move Right, , "
 						}
 						"settings"
 						{
@@ -436,7 +436,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press A, Move Left, , "
+							"binding"		"key_press LEFT_ARROW, Move Left, , "
 						}
 						"settings"
 						{
@@ -457,7 +457,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press LEFT_SHIFT, Sprint, , "
+							"binding"		"key_press F3, Sprint, , "
 						}
 						"settings"
 						{

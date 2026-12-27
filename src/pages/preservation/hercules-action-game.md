@@ -74,29 +74,36 @@ over the browser? The exported layout is plain text and downloadable:
 Place it under `Steam\steamapps\common\Steam Controller Configs\<accountid>\config\<game config folder>\`
 or import it from the layout editor, then apply it from Controller Settings.
 
+**Note:** the shared layout is older than the table below (its left stick sends
+`WASD`). Use the `.vdf` file for the current bindings.
+
 ![Steam Input layout for Disney's Hercules](/layouts/hercules.png)
 
-Keyboard outputs only (the game is blind to gamepad devices):
+Keyboard and mouse outputs only (the game is blind to gamepad devices):
 
 | Ally X control | Output | Action |
 |---|---|---|
-| A | Keyboard X | Jump |
-| X | Keyboard Z | Sword attack |
-| B | Keyboard C | High throw |
-| Y | Keyboard D | Low throw |
+| A | Keyboard Z | Jump |
+| X | Keyboard X | Sword |
+| B | Keyboard C | Punch |
+| Y | Keyboard D | Power punch |
+| LB | Keyboard S | Weapon |
+| RB | Mouse wheel up | Not a game key |
 | Left stick + D-pad | Arrow Keys | Move / menus |
+| Left stick click | Keyboard F3 | Restart level |
+| Right stick | Mouse (click: left button) | Pointer |
 | RT | Keyboard Enter | Confirm / start |
 | LT | Keyboard Escape | Back / skip |
+| Start | Keyboard Escape | Back / skip |
 | Select | Keyboard F2 | In-game options menu |
 
 ## Notes
 
 - The registry `Config` value under
   `HKLM\SOFTWARE\WOW6432Node\Disney Interactive\Hercules\1.00` stores the
-  current bindings as VK codes in the Eurocom action order
-  (UP/DOWN/LEFT/RIGHT/JUMP/POUND/HIGH THROW/LOW THROW/NEXT/PREV/SWIPE/STAB/STATUS,
-  `0` = unassigned): arrows + **X** (jump), **Z** (pound), **C** (high throw),
-  **D** (low throw), **S** (next weapon). The same ordering trick reads the
-  bindings of other Eurocom-era Disney titles without launching the game.
+  current bindings as VK codes (`0` = unassigned): the arrows, then the action
+  keys in the order of the game's keys dialog: **X** (sword), **Z** (jump),
+  **C** (punch), **D** (power punch), **S** (weapon). Each title has its own
+  action order, so do not reuse Tarzan's.
 - The in-game options menu opens with **F2 from the main menu** only, it is
   ignored while an intro cinematic is playing.
