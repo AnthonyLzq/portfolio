@@ -53,6 +53,8 @@ The game supports any DirectX 9 (Direct Input) controller, dual analog recommend
 
 ## Steam
 
+> **External controller (PS3):** layouts are saved per controller, so select this one for the PS3 pad as well. Setup and button names: [Playing with a PS3 controller](/preservation/external-controller-ps3/).
+
 Shortcut "BIONICLE: The Game" (appid `3549091081`), created in `shortcuts.vdf` with Steam closed. Steam Input layout (keyboard/mouse based on the manual; [configset_bionicle_the_game_allyx.vdf](/steam-layouts/configset_bionicle_the_game_allyx.vdf), published by the owner as workshop `3856892820`):
 
 | Ally control | Key |

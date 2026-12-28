@@ -67,6 +67,8 @@ Alt+F2 returns to the main menu; Alt+F4 exits to Windows.
 
 ## Steam
 
+> **External controller (PS3):** layouts are saved per controller, so select this one for the PS3 pad as well. Setup and button names: [Playing with a PS3 controller](/preservation/external-controller-ps3/).
+
 - Non-Steam shortcut: **"Crazy Taxi (1999)"**, appid `3320440772` (signed `-974526524`; `crc32('"C:\Games\Crazy Taxi\Crazy_Taxi_PC.exe"' + 'Crazy Taxi (1999)') | 0x80000000`), target `"C:\Games\Crazy Taxi\Crazy_Taxi_PC.exe"`, start dir `C:\Games\Crazy Taxi\`, Steam Overlay disabled (`AllowOverlay` 0, `OverlayAppEnable` 0), Steam Input forced on (`UseSteamControllerConfig` 2).
 - Steam Input layout: **"Crazy Taxi (1999) - Xbox Rog Ally X"**, published by the owner as workshop **3859986350** — `steam://controllerconfig/3320440772/3859986350`. File: [crazy taxi (1999) - xbox rog ally x_0.vdf](/steam-layouts/crazy%20taxi%20(1999)%20-%20xbox%20rog%20ally%20x_0.vdf) (Steam export, verbatim); live file `Steam Controller Configs\183995317\config\crazy taxi (1999)\b05-1b4c-af78bb5.vdf`; `configset_b05-1b4c-af78bb5.vdf` → `"crazy taxi (1999)"` `"workshop" "3859986350"`.
 

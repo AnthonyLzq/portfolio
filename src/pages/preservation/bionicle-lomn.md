@@ -106,6 +106,8 @@ The final Steam Input layout is published here: [configset_bionicle_lomn_xbox_ro
 
 ## Steam
 
+> **External controller (PS3):** layouts are saved per controller, so select this one for the PS3 pad as well. Setup and button names: [Playing with a PS3 controller](/preservation/external-controller-ps3/).
+
 Done 2026-12-15: the REBUILT shortcut is the active one in Steam (appid `3069983467`; the old
 LOMN-Beta shortcut was removed by the owner). Play test: runs well (owner-confirmed). Steam
 Input layout v2 published (workshop `3856646231`) and grid art installed

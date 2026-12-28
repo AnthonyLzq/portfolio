@@ -80,6 +80,8 @@ The launcher labels the numpad keys as "Teclado 8/2/4/6": they are the numeric k
 
 ## Steam
 
+> **External controller (PS3):** layouts are saved per controller, so select this one for the PS3 pad as well. Setup and button names: [Playing with a PS3 controller](/preservation/external-controller-ps3/).
+
 - Non-Steam shortcut: **"Madagascar (2005)"**, appid `2385569207` (= `crc32('"C:\Games\Madagascar\Game\Game.exe"' + 'Madagascar (2005)') | 0x80000000`, stored signed as `-1909398089`), target `"C:\Games\Madagascar\Game\Game.exe"`, start dir `C:\Games\Madagascar\Game\`, Steam Overlay disabled (`AllowOverlay` 0, `OverlayAppEnable` 0), Steam Input forced on (`UseSteamControllerConfig` 2).
 - Steam Input layout: **"Madagascar (2005) - Xbox Rog Ally X"**, published by the owner as workshop **3859884877** — `steam://controllerconfig/2385569207/3859884877`. File: [madagascar - xbox rog ally x_0.vdf](/steam-layouts/madagascar%20-%20xbox%20rog%20ally%20x_0.vdf) (Steam's export, verbatim); live copy `Steam Controller Configs\183995317\config\madagascar (2005)\b05-1b4c-af78bb5.vdf`.
 

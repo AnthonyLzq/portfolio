@@ -42,6 +42,8 @@ Companion verified copies (alternative sources, same game): archive.org items [`
 
 ## Steam Input (handheld controls)
 
+> **External controller (PS3):** layouts are saved per controller, so select this one for the PS3 pad as well. Setup and button names: [Playing with a PS3 controller](/preservation/external-controller-ps3/).
+
 Layout `Space Crusade - Xbox Rog Ally X` installed at
 `Steam Controller Configs\183995317\config\space crusade\b05-1b4c-af78bb5.vdf`
 (source: [space crusade - xbox rog ally x_0.vdf](/steam-layouts/space%20crusade%20-%20xbox%20rog%20ally%20x_0.vdf)).

@@ -79,6 +79,8 @@ over the browser? The exported layout is plain text and downloadable:
 Place it under `Steam\steamapps\common\Steam Controller Configs\<accountid>\config\<game config folder>\`
 or import it from the layout editor, then apply it from Controller Settings.
 
+> **External controller (PS3):** layouts are saved per controller, so select this one for the PS3 pad as well. Setup and button names: [Playing with a PS3 controller](/preservation/external-controller-ps3/).
+
 ![Steam Input layout for Disney's Hercules](/layouts/hercules.png)
 
 Keyboard and mouse outputs only (the game is blind to gamepad devices):

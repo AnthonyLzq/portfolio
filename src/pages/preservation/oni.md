@@ -79,6 +79,8 @@ Practical recommendation: play at 640x480; a desktop helper bat restores the dis
 
 ## Steam
 
+> **External controller (PS3):** layouts are saved per controller, so select this one for the PS3 pad as well. Setup and button names: [Playing with a PS3 controller](/preservation/external-controller-ps3/).
+
 - Non-Steam shortcut: target `C:\Games\Oni\AE\Oni.exe`, no launch options.
 
 **Assumption (owner-approved):** the Steam Input setup is identical for both language versions. It is an informed guess, not verified steps. (source: [oni - xbox rog ally x_0.vdf](/steam-layouts/oni%20-%20xbox%20rog%20ally%20x_0.vdf)).

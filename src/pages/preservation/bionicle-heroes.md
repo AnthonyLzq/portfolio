@@ -60,6 +60,8 @@ The disc also ships `program files\Eidos\BIONICLE Heroes\files_<lang>\nuconfig.t
 
 ## Steam
 
+> **External controller (PS3):** layouts are saved per controller, so select this one for the PS3 pad as well. Setup and button names: [Playing with a PS3 controller](/preservation/external-controller-ps3/).
+
 Shortcut "BIONICLE Heroes" (appid `3743943744`, StartDir = the game folder), created in `shortcuts.vdf` with Steam closed. Steam Input: the owner's layout "Bionicle Heros - Xbox Rog Ally X", edited with the default keys above ([bionicle heros - xbox rog ally x_0.vdf](/steam-layouts/bionicle%20heros%20-%20xbox%20rog%20ally%20x_0.vdf)):
 
 | Ally control | Key sent |

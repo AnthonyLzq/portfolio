@@ -79,6 +79,8 @@ The shortcut is launched through Steam (direct to `javaw.exe`), so Steam Input d
 
 ## Community layout (shared)
 
+> **External controller (PS3):** layouts are saved per controller, so select this one for the PS3 pad as well. Setup and button names: [Playing with a PS3 controller](/preservation/external-controller-ps3/).
+
 The complete layout is shared with the Steam community through the same flow as the rest of the collection: in Steam, open the game's **Controller Settings → Load new Layout → Community Layouts** and pick **"BIONICLE Challenge - Xbox Rog Ally X"** (direct link: `steam://controllerconfig/2358210490/3862415457`; workshop id **3862415457**, author `xdxdxd`).
 
 ![Steam Input layout for BIONICLE Challenge](/layouts/bionicle-challenge.png)
