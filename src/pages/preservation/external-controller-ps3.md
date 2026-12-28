@@ -11,18 +11,9 @@ tags: ["Controllers","DualShock 3"]
 The DualShock 3 works wirelessly with two free drivers. Windows sees it as an Xbox pad, so
 the layouts in these guides work unchanged once they are assigned to this second controller.
 
-## Every session
+## Connecting to the ROG Xbox Ally X
 
-1. Open **Command Center** and turn off **Embedded Controller**. The Ally's own buttons stop
-   working until you turn it back on.
-2. Press **PS** to connect the DualShock 3.
-3. Start the game from Steam.
-
-With the Embedded Controller on, the DualShock 3 is player 2 and most games only listen to
-player 1. If it still acts as player 2, reconnect it: hold **L1 + R1 + PS** for one second to
-turn it off, then press **PS**. It also turns itself off after 5 minutes idle.
-
-## One-time setup
+### First time: drivers and pairing
 
 | Component | Tested version | Official source |
 |---|---|---|
@@ -35,6 +26,17 @@ turn it off, then press **PS**. It also turns itself off after 5 minutes idle.
 3. Connect the controller once with a USB cable to pair it, then unplug it and press **PS**.
 
 DsHidMini targets original Sony controllers; many clones do not work.
+
+### Every session
+
+1. Open **Command Center** and turn off **Embedded Controller**. The Ally's own buttons stop
+   working until you turn it back on.
+2. Press **PS** to connect the DualShock 3.
+3. Start the game from Steam.
+
+With the Embedded Controller on, the DualShock 3 is player 2 and most games only listen to
+player 1. If it still acts as player 2, reconnect it: hold **L1 + R1 + PS** for one second to
+turn it off, then press **PS**. It also turns itself off after 5 minutes idle.
 
 ## Button names
 
